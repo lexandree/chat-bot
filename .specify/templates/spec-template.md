@@ -100,6 +100,33 @@
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
 
+## Assumptions & Open Questions *(mandatory)*
+
+<!--
+  ACTION REQUIRED: Separate what is known from what is inferred or unresolved.
+  Do not hide ambiguity inside requirements prose.
+-->
+
+### Assumptions
+
+- **A-001**: [Working assumption and why it is currently acceptable]
+
+### Open Questions
+
+- **Q-001**: [Unresolved point, why it matters, and what follow-up is needed]
+
+## Evidence & References *(mandatory for research-backed or time-sensitive work)*
+
+<!--
+  ACTION REQUIRED: List the source artifacts that support this spec. Include
+  dates for time-sensitive material and note when a statement is an inference.
+-->
+
+- **Source**: [File, URL, interview, or dataset]
+  **Relevance**: [What decision or requirement it supports]
+  **Date/Freshness**: [YYYY-MM-DD, date range, or N/A]
+  **Notes**: [Optional inference or caveat]
+
 ## Success Criteria *(mandatory)*
 
 <!--

@@ -7,7 +7,8 @@
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+[Extract from feature spec: primary requirement, decision scope, and expected
+artifact outputs]
 
 ## Technical Context
 
@@ -17,25 +18,36 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Work Type**: [e.g., research update, specification, implementation, mixed]  
+**Primary Artifacts**: [e.g., Markdown docs, Python code, schemas, datasets]  
+**Language/Version**: [e.g., Python 3.11 or N/A for document-only work]  
+**Dependencies**: [e.g., FastAPI, pytest, markdownlint or N/A]  
+**Storage**: [if applicable, e.g., PostgreSQL, files, Neo4j or N/A]  
+**Validation**: [e.g., document consistency review, pytest, manual walkthrough]  
+**Target Environment**: [e.g., repository root, Linux server, N/A]  
+**Constraints**: [domain-specific or repository-specific limits]  
+**Scale/Scope**: [documents affected, features touched, or user/process scope]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] Work is placed in the correct location for a document-first repository
+      (`root` for top-level research, dedicated directories for code/tests).
+- [ ] Graph-model impact is defined: affected entities, relationships, provenance,
+      and whether Neo4j or SQL owns each data concern.
+- [ ] Source material, freshness dates, and traceability requirements are defined
+      for any factual or research-derived claims.
+- [ ] Assumptions, open questions, and inferred decisions are captured explicitly.
+- [ ] Layer boundaries are respected between chat handlers, orchestration, graph
+      storage, and transactional storage.
+- [ ] Validation is proportional to the artifact type and documented before work
+      begins.
+- [ ] Related guidance files that may need sync updates have been identified.
 
 ## Project Structure
 
-### Documentation (this feature)
+### Documentation (this workstream)
 
 ```text
 specs/[###-feature]/
@@ -47,52 +59,31 @@ specs/[###-feature]/
 └── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
 ```
 
-### Source Code (repository root)
+### Repository Layout
 <!--
   ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+  for this work. Prefer the document-first layout when no executable code is
+  introduced. Delete unused options. The delivered plan must not include Option
+  labels.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+# [REMOVE IF UNUSED] Option 1: Document-first research update
+./
+├── [topic]_research.md
+├── [topic]_research_raw.md
+├── grok.md
+└── specs/[###-feature]/
 
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
+# [REMOVE IF UNUSED] Option 2: Document-first + implementation
+./
+├── [research docs at root]
+├── src/ or app/
 └── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: [Document the selected layout and reference the real
+directories/files captured above]
 
 ## Complexity Tracking
 
@@ -100,5 +91,5 @@ directories captured above]
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| [e.g., code placed outside src/] | [current need] | [why standard placement is insufficient] |
+| [e.g., source date unavailable] | [current need] | [why no dated source exists yet] |

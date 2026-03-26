@@ -1,0 +1,27 @@
+[
+  {
+    "case_id": "case-001",
+    "prompt_text": "What documents do I need for Jobcenter support in Germany?",
+    "expected_topic": "jobcenter-support",
+    "expected_constraints": ["documents", "authority"],
+    "success_outcome": "grounded answer",
+    "language": "en"
+  },
+  {
+    "case_id": "case-002",
+    "prompt_text": "Какие документы нужны для пособия?",
+    "expected_topic": "benefit-documents",
+    "expected_constraints": ["documents"],
+    "success_outcome": "grounded answer",
+    "language": "ru"
+  },
+  {
+    "case_id": "case-003",
+    "prompt_text": "Wo muss ich meinen Antrag abgeben?",
+    "expected_topic": "submission-authority",
+    "expected_constraints": ["authority", "procedure"],
+    "success_outcome": "grounded answer",
+    "language": "de"
+  }
+]
+

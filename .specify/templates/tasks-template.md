@@ -8,7 +8,9 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Validation**: Every task set MUST include validation appropriate to the artifact
+type. For document-only work, include consistency/link/review tasks. For code
+changes, include automated test tasks whenever code behavior changes.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -20,10 +22,9 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Document-first**: top-level research docs in repository root, feature docs in `specs/`
+- **Implementation**: code in `src/` or `app/`, tests in `tests/`
+- Expand paths to match the structure chosen in `plan.md`
 
 <!-- 
   ============================================================================
@@ -44,30 +45,30 @@ description: "Task list template for feature implementation"
   ============================================================================
 -->
 
-## Phase 1: Setup (Shared Infrastructure)
+## Phase 1: Setup (Shared Context)
 
-**Purpose**: Project initialization and basic structure
+**Purpose**: Establish scope, affected files, and validation approach
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Identify affected artifacts and confirm target paths from plan.md
+- [ ] T002 Capture source materials, assumptions, and open questions for this work
+- [ ] T003 [P] Define validation steps for each artifact type touched
 
 ---
 
-## Phase 2: Foundational (Blocking Prerequisites)
+## Phase 2: Foundations (Blocking Prerequisites)
 
-**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
+**Purpose**: Shared prerequisites that MUST be complete before story-specific work
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Align terminology and scope across spec.md, plan.md, and existing docs
+- [ ] T005 [P] Prepare target files/directories needed for this workstream
+- [ ] T006 [P] Record any required freshness dates or source traceability notes
+- [ ] T007 Create shared structure, schema, or document sections all stories depend on
+- [ ] T008 Define review checklist for constitution compliance
+- [ ] T009 Setup environment/configuration only if implementation work is included
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -79,21 +80,22 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Validation for User Story 1 ⚠️
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> **NOTE:** Validation tasks are mandatory. Automated tests are mandatory when
+> code behavior changes.
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Cross-document consistency check for affected files
+- [ ] T011 [P] [US1] Automated or manual validation for the main user journey
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Update primary artifact in [exact file path]
+- [ ] T013 [P] [US1] Update supporting artifact in [exact file path]
+- [ ] T014 [US1] Implement shared logic or content changes in [exact file path]
+- [ ] T015 [US1] Add or update dependent feature/document in [exact file path]
+- [ ] T016 [US1] Record assumptions, caveats, and traceability notes
+- [ ] T017 [US1] Sync related guidance or references affected by user story 1
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -105,17 +107,17 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Validation for User Story 2 ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Cross-document consistency check for affected files
+- [ ] T019 [P] [US2] Automated or manual validation for the main user journey
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [US2] Update primary artifact in [exact file path]
+- [ ] T021 [US2] Implement supporting change in [exact file path]
+- [ ] T022 [US2] Add validation notes, examples, or tests in [exact file path]
+- [ ] T023 [US2] Sync with User Story 1 outputs if needed
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -127,16 +129,16 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Validation for User Story 3 ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Cross-document consistency check for affected files
+- [ ] T025 [P] [US3] Automated or manual validation for the main user journey
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Update primary artifact in [exact file path]
+- [ ] T027 [US3] Implement supporting change in [exact file path]
+- [ ] T028 [US3] Add validation notes, examples, or tests in [exact file path]
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -150,12 +152,11 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
-- [ ] TXXX Run quickstart.md validation
+- [ ] TXXX [P] Cross-reference updates in affected docs/specs/templates
+- [ ] TXXX Cleanup and simplify wording, structure, or implementation
+- [ ] TXXX Refresh stale dates, citations, or evidence notes
+- [ ] TXXX [P] Add follow-up tests/checks in tests/ or review notes if requested
+- [ ] TXXX Run quickstart.md or equivalent walkthrough validation
 
 ---
 
@@ -178,10 +179,9 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
-- Models before services
-- Services before endpoints
-- Core implementation before integration
+- Validation tasks must be defined before implementation tasks
+- Shared artifacts before dependent artifacts
+- Core implementation/content before integration
 - Story complete before moving to next priority
 
 ### Parallel Opportunities
@@ -189,8 +189,8 @@ Examples of foundational tasks (adjust based on your project):
 - All Setup tasks marked [P] can run in parallel
 - All Foundational tasks marked [P] can run in parallel (within Phase 2)
 - Once Foundational phase completes, all user stories can start in parallel (if team capacity allows)
-- All tests for a user story marked [P] can run in parallel
-- Models within a story marked [P] can run in parallel
+- All validation tasks for a user story marked [P] can run in parallel
+- Independent artifact updates within a story marked [P] can run in parallel
 - Different user stories can be worked on in parallel by different team members
 
 ---
@@ -198,13 +198,13 @@ Examples of foundational tasks (adjust based on your project):
 ## Parallel Example: User Story 1
 
 ```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+# Launch validation for User Story 1 together:
+Task: "Cross-document consistency check for affected files"
+Task: "Automated or manual validation for the main user journey"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch independent artifact updates for User Story 1 together:
+Task: "Update primary artifact in [exact file path]"
+Task: "Update supporting artifact in [exact file path]"
 ```
 
 ---
@@ -245,7 +245,7 @@ With multiple developers:
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
-- Verify tests fail before implementing
+- Validation must match artifact type; code changes require tests
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence

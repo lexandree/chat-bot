@@ -1,0 +1,183 @@
+{
+  "knowledge_sources": [
+    {
+      "source_id": "seed-source-001",
+      "source_type": "curated_document",
+      "source_uri_or_ref": "seed://jobcenter-docs",
+      "title": "Seed Jobcenter Guidance",
+      "extractor_version": "manual-v1",
+      "freshness_status": "current"
+    }
+  ],
+  "legal_norms": [
+    {
+      "norm_id": "seed-norm-001",
+      "title": "Jobcenter Support Eligibility",
+      "citation_label": "Seed Norm 001",
+      "summary": "Basic eligibility guidance for Jobcenter-related support.",
+      "jurisdiction": "Germany",
+      "trust_state": "verified"
+    }
+  ],
+  "procedures": [
+    {
+      "procedure_id": "seed-procedure-001",
+      "name": "Submit support request",
+      "summary": "Prepare and submit the initial request with required documents.",
+      "required_inputs": [
+        "identity_document",
+        "residence_document"
+      ],
+      "expected_outcome": "request_submitted",
+      "trust_state": "verified"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "seed-requirement-001",
+      "name": "Identity document required",
+      "description": "Applicant must provide identity documentation.",
+      "condition_type": "document",
+      "trust_state": "verified"
+    }
+  ],
+  "benefits": [
+    {
+      "benefit_id": "seed-benefit-001",
+      "name": "Basic support",
+      "description": "Initial support outcome for eligible applicants.",
+      "category": "financial",
+      "trust_state": "verified"
+    }
+  ],
+  "authorities": [
+    {
+      "authority_id": "seed-authority-001",
+      "name": "Jobcenter",
+      "authority_type": "government_office",
+      "location_scope": "Germany",
+      "contact_reference": "seed://jobcenter-contact"
+    }
+  ],
+  "user_queries": [
+    {
+      "query_id": "seed-query-001",
+      "raw_text": "Какие документы нужны для Jobcenter?",
+      "normalized_text": "какие документы нужны для jobcenter?",
+      "language_tags": [
+        "ru"
+      ],
+      "source_channel": "telegram"
+    }
+  ],
+  "observation_claims": [
+    {
+      "claim_id": "seed-claim-001",
+      "claim_text": "Community reports that identity papers are checked first.",
+      "claim_type": "community_observation",
+      "confidence": 0.6,
+      "trust_state": "draft"
+    }
+  ],
+  "relationships": [
+    {
+      "from_label": "LegalNorm",
+      "from_key": "norm_id",
+      "from_value": "seed-norm-001",
+      "type": "SUPPORTED_BY",
+      "to_label": "KnowledgeSource",
+      "to_key": "source_id",
+      "to_value": "seed-source-001"
+    },
+    {
+      "from_label": "Procedure",
+      "from_key": "procedure_id",
+      "from_value": "seed-procedure-001",
+      "type": "SUPPORTED_BY",
+      "to_label": "KnowledgeSource",
+      "to_key": "source_id",
+      "to_value": "seed-source-001"
+    },
+    {
+      "from_label": "LegalNorm",
+      "from_key": "norm_id",
+      "from_value": "seed-norm-001",
+      "type": "REQUIRES",
+      "to_label": "Requirement",
+      "to_key": "requirement_id",
+      "to_value": "seed-requirement-001"
+    },
+    {
+      "from_label": "LegalNorm",
+      "from_key": "norm_id",
+      "from_value": "seed-norm-001",
+      "type": "PROVIDES",
+      "to_label": "Benefit",
+      "to_key": "benefit_id",
+      "to_value": "seed-benefit-001"
+    },
+    {
+      "from_label": "Procedure",
+      "from_key": "procedure_id",
+      "from_value": "seed-procedure-001",
+      "type": "REQUIRES",
+      "to_label": "Requirement",
+      "to_key": "requirement_id",
+      "to_value": "seed-requirement-001"
+    },
+    {
+      "from_label": "Procedure",
+      "from_key": "procedure_id",
+      "from_value": "seed-procedure-001",
+      "type": "ADMINISTERED_BY",
+      "to_label": "Authority",
+      "to_key": "authority_id",
+      "to_value": "seed-authority-001"
+    },
+    {
+      "from_label": "Benefit",
+      "from_key": "benefit_id",
+      "from_value": "seed-benefit-001",
+      "type": "ADMINISTERED_BY",
+      "to_label": "Authority",
+      "to_key": "authority_id",
+      "to_value": "seed-authority-001"
+    },
+    {
+      "from_label": "UserQuery",
+      "from_key": "query_id",
+      "from_value": "seed-query-001",
+      "type": "MAPPED_TO",
+      "to_label": "Procedure",
+      "to_key": "procedure_id",
+      "to_value": "seed-procedure-001"
+    },
+    {
+      "from_label": "UserQuery",
+      "from_key": "query_id",
+      "from_value": "seed-query-001",
+      "type": "MAPPED_TO",
+      "to_label": "LegalNorm",
+      "to_key": "norm_id",
+      "to_value": "seed-norm-001"
+    },
+    {
+      "from_label": "ObservationClaim",
+      "from_key": "claim_id",
+      "from_value": "seed-claim-001",
+      "type": "DERIVED_FROM",
+      "to_label": "KnowledgeSource",
+      "to_key": "source_id",
+      "to_value": "seed-source-001"
+    },
+    {
+      "from_label": "ObservationClaim",
+      "from_key": "claim_id",
+      "from_value": "seed-claim-001",
+      "type": "ABOUT",
+      "to_label": "Procedure",
+      "to_key": "procedure_id",
+      "to_value": "seed-procedure-001"
+    }
+  ]
+}
