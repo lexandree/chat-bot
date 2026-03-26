@@ -73,6 +73,22 @@ Pull requests should include:
 - links to relevant issues or source material
 - screenshots only when rendering or UI output is affected
 
+## Git Workflow
+
+Use stage-specific branches for feature work rather than committing directly on
+`main`.
+
+- `main`: integrated state only
+- `001-...`, `002-...`, `003-...`: feature or stage branches created from `main`
+- `specify-template-base`: preserved template baseline
+
+Recommended flow for new work:
+
+- create a branch from `main`, for example `git checkout -b 003-some-feature`
+- complete the corresponding spec/plan/tasks cycle on that branch
+- merge the branch back into `main` when the stage is integrated
+- add a stage tag such as `stage-003` after the integrated state is stable
+
 ## Contributor Notes
 Do not overwrite raw research when producing cleaned summaries. Preserve source transcripts separately, and add derived summaries as new files or clearly marked revisions.
 
