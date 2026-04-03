@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 from typing import Any
 
+from app.service_preflight import print_service_preflight, run_service_preflight
 from app.settings import load_settings
 from graph.schema import build_schema_queries
 from retrieval.embedding_service import EmbeddingService
@@ -151,6 +152,15 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     settings = load_settings()
+    preflight = run_service_preflight(
+        settings,
+        require_neo4j=True,
+        require_local_embeddings=True,
+    )
+    print_service_preflight(preflight)
+    if not preflight["ok"]:
+        print("Service preflight failed; aborting seed load.", file=sys.stderr)
+        return 1
     fixture = _load_fixture(fixture_path)
     embedder = EmbeddingService(
         settings.embedding_model,

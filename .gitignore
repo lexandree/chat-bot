@@ -21,4 +21,5 @@ tmp/
 jina/.jina.env
 data/legal_xml/*.xml
 data/import_preview/*.json
-*.top.xml
+data/import_preview/load_reports/*.json
+external*.md

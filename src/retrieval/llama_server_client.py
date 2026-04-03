@@ -7,11 +7,27 @@ from typing import Any
 from urllib import error, request
 
 
+class LlamaServerHTTPError(RuntimeError):
+    def __init__(self, status_code: int, reason: str, body: str = "") -> None:
+        super().__init__(f"HTTP {status_code}: {reason}" + (f" | {body}" if body else ""))
+        self.status_code = status_code
+        self.reason = reason
+        self.body = body
+
+    @property
+    def is_context_exceeded(self) -> bool:
+        body = self.body.lower()
+        reason = self.reason.lower()
+        return self.status_code == 400 and "available context size" in f"{reason} {body}"
+
+
 class LlamaServerClient:
     def __init__(self, base_url: str, model_name: str, timeout_seconds: int = 30) -> None:
         self.base_url = base_url
         self.model_name = model_name
         self.timeout_seconds = timeout_seconds
+        self._last_usage: dict[str, Any] = {}
+        self._last_items: list[dict[str, Any]] = []
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         payload = json.dumps({"model": self.model_name, "input": texts}).encode("utf-8")
@@ -24,9 +40,14 @@ class LlamaServerClient:
         try:
             with request.urlopen(req, timeout=self.timeout_seconds) as response:
                 data = json.loads(response.read().decode("utf-8"))
+        except error.HTTPError as exc:  # pragma: no cover - network-bound
+            body = exc.read().decode("utf-8", errors="replace")
+            raise LlamaServerHTTPError(exc.code, exc.reason, body) from exc
         except error.URLError as exc:  # pragma: no cover - network-bound
             raise RuntimeError(f"Local llama-server unavailable: {exc}") from exc
-        return [[float(value) for value in item["embedding"]] for item in data.get("data", [])]
+        self._last_usage = dict(data.get("usage") or {})
+        self._last_items = [dict(item) for item in data.get("data", [])]
+        return [[float(value) for value in item["embedding"]] for item in self._last_items]
 
     def healthcheck(self) -> bool:
         health_url = self.base_url.replace("/v1/embeddings", "/health")
@@ -41,4 +62,9 @@ class LlamaServerClient:
             return True
 
     def runtime_metadata(self) -> dict[str, Any]:
-        return {"base_url": self.base_url, "model": self.model_name}
+        return {
+            "base_url": self.base_url,
+            "model": self.model_name,
+            "usage": dict(self._last_usage),
+            "items": [dict(item) for item in self._last_items],
+        }

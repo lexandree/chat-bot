@@ -46,6 +46,9 @@ def _split_csv(value: str) -> list[str]:
 class AppSettings:
     telegram_bot_token: str = ""
     telegram_allowed_chat_ids: tuple[int, ...] = ()
+    telegram_progress_enabled: bool = False
+    telegram_progress_chat_id: int = 0
+    telegram_progress_update_seconds: int = 15
     openai_api_key: str = ""
     neo4j_uri: str = "bolt://localhost:7687"
     neo4j_username: str = "neo4j"
@@ -69,6 +72,7 @@ class AppSettings:
     backend_healthcheck_seconds: int = 15
     backend_recovery_successes: int = 2
     backend_failure_threshold: int = 1
+    local_embedding_timeout_seconds: int = 30
     bulk_runtime_contour: str = "operator_managed"
     bulk_allowed_source_types: tuple[str, ...] = ("law", "official_guidance")
     bulk_extraction_policy_version: str = "bulk_enrichment_v1"
@@ -94,6 +98,10 @@ class AppSettings:
         return cls(
             telegram_bot_token=getenv("TELEGRAM_BOT_TOKEN", ""),
             telegram_allowed_chat_ids=allowed,
+            telegram_progress_enabled=getenv("TELEGRAM_PROGRESS_ENABLED", "false").strip().lower()
+            in {"1", "true", "yes", "on"},
+            telegram_progress_chat_id=int(getenv("TELEGRAM_PROGRESS_CHAT_ID", "0")),
+            telegram_progress_update_seconds=int(getenv("TELEGRAM_PROGRESS_UPDATE_SECONDS", "15")),
             openai_api_key=getenv("OPENAI_API_KEY", ""),
             neo4j_uri=getenv("NEO4J_URI", "bolt://localhost:7687"),
             neo4j_username=getenv("NEO4J_USERNAME", "neo4j"),
@@ -136,6 +144,7 @@ class AppSettings:
             backend_healthcheck_seconds=int(getenv("BACKEND_HEALTHCHECK_SECONDS", "15")),
             backend_recovery_successes=int(getenv("BACKEND_RECOVERY_SUCCESSES", "2")),
             backend_failure_threshold=int(getenv("BACKEND_FAILURE_THRESHOLD", "1")),
+            local_embedding_timeout_seconds=int(getenv("LOCAL_EMBEDDING_TIMEOUT_SECONDS", "30")),
             bulk_runtime_contour=getenv("BULK_RUNTIME_CONTOUR", "operator_managed"),
             bulk_allowed_source_types=tuple(
                 _split_csv(getenv("BULK_ALLOWED_SOURCE_TYPES", "law,official_guidance"))
@@ -179,6 +188,10 @@ class AppSettings:
             raise ValueError("Recovery success threshold must be positive")
         if self.backend_failure_threshold <= 0:
             raise ValueError("Failure threshold must be positive")
+        if self.telegram_progress_update_seconds <= 0:
+            raise ValueError("Telegram progress update interval must be positive")
+        if self.local_embedding_timeout_seconds <= 0:
+            raise ValueError("Local embedding timeout must be positive")
         if self.bulk_runtime_contour not in SUPPORTED_RUNTIME_CONTOURS:
             raise ValueError(f"Unsupported bulk runtime contour: {self.bulk_runtime_contour}")
         if not self.bulk_allowed_source_types:

@@ -22,6 +22,7 @@ class EmbeddingRunResult:
     backend_name: str
     routing_mode: str
     runtime_metadata: dict[str, Any]
+    item_metadata: list[dict[str, Any]] | None = None
 
 
 class EmbeddingBackendRouter:
@@ -68,6 +69,7 @@ class EmbeddingBackendRouter:
             backend_name="llama_server_local",
             routing_mode=routing_mode,
             runtime_metadata=self.local_client.runtime_metadata(),
+            item_metadata=self.local_client.runtime_metadata().get("items", []),
         )
 
     def _run_interactive_query(self, texts: list[str]) -> EmbeddingRunResult:
@@ -89,4 +91,5 @@ class EmbeddingBackendRouter:
             backend_name="jina_api",
             routing_mode=INTERACTIVE_ROUTING_MODE,
             runtime_metadata=self.hosted_client.runtime_metadata(),
+            item_metadata=self.hosted_client.runtime_metadata().get("items", []),
         )

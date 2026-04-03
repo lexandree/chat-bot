@@ -25,6 +25,17 @@ The current runnable slice uses Python tooling. Core validation commands are:
 
 The application entrypoint is `src/bot/main.py`. Environment variables are defined
 in `.env.example`.
+For service-dependent CLI workflows, run a preflight before graph writes:
+- `PYTHONPATH=src python -m app.preflight --neo4j --local-embeddings`
+The current legal preview and seed-loading CLIs perform this preflight
+automatically at startup and abort before writes if a required service is down.
+For long-running legal preview loads, optional Telegram progress updates are
+available through:
+- `TELEGRAM_PROGRESS_ENABLED=true`
+- `TELEGRAM_PROGRESS_CHAT_ID=<chat-id>`
+- `TELEGRAM_PROGRESS_UPDATE_SECONDS=15`
+The loader uses one message with periodic edits and sends a final success or
+failure summary with the saved report path.
 Set `ENABLE_EMBEDDING_ROUTER=true` to activate the runtime embedding router in
 real environments. The default remains off so the local test slice does not
 depend on live network services.
