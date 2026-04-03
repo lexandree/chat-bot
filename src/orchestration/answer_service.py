@@ -2,8 +2,39 @@
 
 from __future__ import annotations
 
+from app.settings import AppSettings
 from .clarification_service import build_clarification_response, needs_clarification
 from retrieval.trust_filter import filter_trusted_claims
+
+
+def resolve_runtime_contour(
+    requested_contour: str | None,
+    settings: AppSettings,
+) -> str:
+    return requested_contour or settings.bulk_runtime_contour
+
+
+def resolve_runtime_backend_metadata(
+    runtime_contour: str,
+    settings: AppSettings,
+) -> dict[str, str]:
+    if runtime_contour == "managed_paid":
+        return {
+            "runtime_contour": runtime_contour,
+            "effective_llm_backend": settings.bulk_managed_llm_backend,
+            "effective_embedding_backend": settings.bulk_managed_embedding_backend,
+            "llm_model_id": settings.bulk_managed_llm_backend,
+            "embedding_model_id": settings.bulk_managed_embedding_backend,
+        }
+    if runtime_contour == "operator_managed":
+        return {
+            "runtime_contour": runtime_contour,
+            "effective_llm_backend": settings.bulk_operator_llm_backend,
+            "effective_embedding_backend": settings.bulk_operator_embedding_backend,
+            "llm_model_id": settings.bulk_operator_llm_backend,
+            "embedding_model_id": settings.bulk_operator_embedding_backend,
+        }
+    raise ValueError(f"Unsupported runtime contour: {runtime_contour}")
 
 
 def synthesize_answer(grounding_bundle: dict[str, object]) -> dict[str, object]:
@@ -29,4 +60,5 @@ def synthesize_answer(grounding_bundle: dict[str, object]) -> dict[str, object]:
         "next_step": "Check the cited rule or procedure and verify your eligibility details.",
         "citations": grounding_bundle["citations"],
         "trusted": True,
+        "trusted_claim_count": len(trusted_claims),
     }

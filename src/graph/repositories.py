@@ -33,3 +33,19 @@ def build_core_repositories(client: Neo4jClient) -> dict[str, GraphRepository]:
         "observation_claim": GraphRepository(client, "ObservationClaim", "claim_id"),
     }
 
+
+def build_bulk_enrichment_repositories(client: Neo4jClient) -> dict[str, GraphRepository]:
+    return {
+        "source_document": GraphRepository(client, "SourceDocument", "source_id"),
+        "source_fragment": GraphRepository(client, "SourceFragment", "fragment_id"),
+        "candidate_entity": GraphRepository(client, "CandidateEntity", "candidate_entity_id"),
+        "candidate_claim": GraphRepository(client, "CandidateClaim", "candidate_claim_id"),
+        "enrichment_run": GraphRepository(client, "EnrichmentRun", "run_id"),
+        "validation_question_set": GraphRepository(
+            client, "ValidationQuestionSet", "question_set_id"
+        ),
+        "validation_question": GraphRepository(client, "ValidationQuestion", "question_id"),
+        "validation_run_result": GraphRepository(
+            client, "ValidationRunResult", "validation_result_id"
+        ),
+    }

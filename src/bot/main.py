@@ -19,6 +19,8 @@ from retrieval.embedding_profile import (
 from retrieval.embedding_service import EmbeddingService
 from retrieval.jina_api_client import JinaApiClient
 from retrieval.llama_server_client import LlamaServerClient
+from evaluation.load_cases import load_validation_question_set
+from evaluation.run_benchmark import compare_validation_modes
 
 
 def build_application() -> dict[str, object]:
@@ -83,3 +85,13 @@ def build_application() -> dict[str, object]:
         "claim_repository": ClaimRepository(),
         "review_task_repository": ReviewTaskRepository(),
     }
+
+
+def run_validation_cycle(
+    services: dict[str, object],
+    fixture_path: str | None = None,
+) -> dict[str, object]:
+    settings = services["settings"]
+    path = fixture_path or settings.bulk_validation_fixture_path
+    question_set = load_validation_question_set(path)
+    return compare_validation_modes(question_set, services)

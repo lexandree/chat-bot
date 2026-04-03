@@ -57,6 +57,9 @@ Operational interpretation:
 - `Q8` is the main local runtime.
 - `F16` is a fallback comparison mode, not the default.
 - `XXS` must stay disabled.
+- hosted Jina and approved local Jina runtimes can be treated as practically
+  equivalent only when they preserve the same retrieval contract and continue to
+  pass benchmark checks
 
 ## Deployment Model
 
@@ -71,10 +74,36 @@ Current application routing policy:
   after confirmed recovery
 - graph writes: local-only for ingestion, seed loading, and reindex
 
+For `003` bulk knowledge enrichment:
+
+- the first iterative operator workflow uses the same local Jina-compatible
+  embedding path as the operator-managed contour
+- hosted Jina remains a compatible managed alternative, not the required first
+  debugging path
+- Colab-style and Kaggle-style LLM runtimes do not change the embedding
+  contract; only the effective run metadata changes
+
 Practical rule:
 
 - Do not plan a production embedding pipeline around CPU inference for Jina GGUF.
 - CPU can still host orchestration, graph DB, or glue code.
+
+## Equivalence Policy
+
+Embeddings are not treated like free-form LLM generations.
+
+For this project, approved embedding backends may be swapped only when they are
+demonstrably compatible with the active retrieval contract:
+
+- same `Query: ` / `Document: ` semantics
+- same dimension
+- same normalization mode
+- acceptable retrieval agreement on the benchmark fixture
+
+If those conditions hold, backend choice is an operational concern rather than a
+knowledge-validity concern. If they do not hold, the backend is a different
+embedding profile and must be treated as incompatible until revalidated and
+reindexed.
 
 ## Local Llama-Server Contract
 
@@ -97,6 +126,18 @@ Current dev-environment note:
 - do not start `llama-server` on this dev machine
 - the runtime is hosted on another machine and forwarded here through reverse
   SSH to `127.0.0.1:18080`
+
+For operator-managed Colab or Kaggle runs that still need the same home-GPU
+embedding runtime, use a relay host instead of trying to reach the home machine
+directly from the notebook:
+
+1. On the home GPU host, keep `llama-server` bound to `127.0.0.1:18080`.
+2. From the home GPU host, open a reverse tunnel to a reachable relay host.
+3. Inside the Colab or Kaggle notebook, open a local forward to that relay.
+4. Inside the notebook, keep `LLAMA_SERVER_URL=http://127.0.0.1:18080/v1/embeddings`.
+
+That preserves the existing local-only client contract while making the home
+runtime reachable from the operator-managed notebook environment.
 
 Validated model alias example:
 
@@ -208,6 +249,8 @@ curl -s http://127.0.0.1:18080/v1/embeddings \
 - For interactive traffic, failover between local and hosted backends must be
   policy-driven and observable.
 - For graph writes, do not use hosted API as fallback.
+- For `003` validation, preserve one embedding contract across baseline and
+  enriched runs even when the LLM contour changes.
 
 ## Benchmarking Method
 

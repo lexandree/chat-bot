@@ -1,3 +1,8 @@
+import tempfile
+from pathlib import Path
+
+from ingestion.chat_observation_ingestion import extract_legal_candidates
+from ingestion.document_ingestion import ingest_document
 from ingestion.reindex_cli import run_reindex_job
 
 
@@ -24,3 +29,18 @@ def test_reindex_rejects_non_local_backend():
         assert "local-only" in str(exc)
     else:  # pragma: no cover - defensive
         raise AssertionError("Expected non-local backend to fail")
+
+
+def test_legal_candidate_output_preserves_grounding_shape():
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        path = Path(tmp_dir) / "law.md"
+        path.write_text(
+            "Residence permits require documented identity.\n\nShort.",
+            encoding="utf-8",
+        )
+        bundle = ingest_document(str(path))
+    candidates = extract_legal_candidates(bundle, run_id="run-1")
+    assert len(candidates["entities"]) == 1
+    assert len(candidates["claims"]) == 1
+    assert candidates["claims"][0]["grounding_fragment_ids"]
+    assert candidates["claims"][0]["review_state"] == "pending"

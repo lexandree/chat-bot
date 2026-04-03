@@ -79,6 +79,7 @@ Use Neo4j checks to confirm:
 ## Notes
 
 - Large vector writes should use a direct Neo4j driver or Aura `query/v2`.
+- MCP is optional developer tooling and is not required for the quickstart path.
 - Do not assume local `llama-server` is running unless it was confirmed for the
   current session.
 - Do not use hosted API as fallback for graph-write workflows.

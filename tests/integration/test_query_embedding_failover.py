@@ -15,7 +15,7 @@ class ToggleClient:
         self.healthy = healthy
         self.calls = 0
 
-    def embed(self, texts: list[str]) -> list[list[float]]:
+    def embed(self, texts: list[str], *, task: str = "retrieval.query") -> list[list[float]]:
         self.calls += 1
         if not self.healthy:
             raise RuntimeError(f"{self.name} unavailable")
@@ -92,3 +92,22 @@ def test_query_embedding_records_effective_backend_metadata():
     assert payload["backend_name"] == "jina_api"
     assert payload["routing_mode"] == "prefer_local_with_api_failover"
     assert payload["runtime_metadata"]["client"] == "hosted"
+
+
+def test_managed_paid_enrichment_run_records_effective_backend_metadata():
+    from app.settings import AppSettings
+    from ingestion.reindex_service import execute_enrichment_run
+
+    result = execute_enrichment_run(
+        [{"source_id": "law-1"}],
+        run_name="legal-run",
+        source_scope_ref="scope-1",
+        question_set_ref="set-1",
+        mode="enriched",
+        runtime_contour="managed_paid",
+        settings=AppSettings(),
+    )
+    summary = result["summary"]
+    assert summary["runtime_contour"] == "managed_paid"
+    assert summary["effective_llm_backend"] == "paid_api"
+    assert summary["effective_embedding_backend"] == "jina_api"

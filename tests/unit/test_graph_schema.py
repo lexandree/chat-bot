@@ -6,6 +6,9 @@ def test_build_schema_queries_contains_vector_index():
     queries = build_schema_queries(1024)
     assert sum("VECTOR INDEX" in query for query in queries) >= 4
     assert any("`vector.dimensions`: 1024" in query for query in queries)
+    assert any("SourceDocument" in query for query in queries)
+    assert any("SourceFragment" in query for query in queries)
+    assert any("ValidationQuestionSet" in query for query in queries)
 
 
 def test_bootstrap_schema_executes_all_queries():

@@ -60,8 +60,8 @@ keeps migrations manageable, and avoids repeating heavy metadata on every node.
 
 ## Decision 5: Use direct driver or Aura `query/v2` for large embedding writes
 
-**Decision**: Treat MCP as inspection and small-mutation tooling, but use a
-direct Neo4j client or Aura `query/v2` for large vector writes.
+**Decision**: Treat MCP as optional inspection and small-mutation tooling, but
+use a direct Neo4j client or Aura `query/v2` for large vector writes.
 
 **Rationale**: In practice, large vector payloads were unreliable through MCP
 alone, while Aura `query/v2` successfully handled real seed embedding writes.

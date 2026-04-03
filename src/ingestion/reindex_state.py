@@ -1,4 +1,4 @@
-"""Operational state models for resumable reindex jobs."""
+"""Operational state models for resumable reindex and enrichment jobs."""
 
 from __future__ import annotations
 
@@ -29,3 +29,38 @@ class ReindexItemState:
 class ReindexExecutionState:
     job: ReindexJob
     items: list[ReindexItemState] = field(default_factory=list)
+
+
+@dataclass(slots=True)
+class EnrichmentRunItemState:
+    source_id: str
+    state: str = "pending"
+    last_error: str = ""
+
+
+@dataclass(slots=True)
+class EnrichmentRunRecord:
+    run_id: str
+    run_name: str
+    runtime_contour: str
+    source_scope_ref: str
+    extraction_policy_version: str
+    question_set_ref: str
+    mode: str
+    status: str = "planned"
+    effective_llm_backend: str = ""
+    effective_embedding_backend: str = ""
+    llm_model_id: str = ""
+    embedding_model_id: str = ""
+    processed_count: int = 0
+    skipped_count: int = 0
+    failed_count: int = 0
+    resume_cursor: int = 0
+    created_at: str = ""
+    updated_at: str = ""
+
+
+@dataclass(slots=True)
+class EnrichmentExecutionState:
+    run: EnrichmentRunRecord
+    items: list[EnrichmentRunItemState] = field(default_factory=list)

@@ -1,3 +1,7 @@
+import tempfile
+from pathlib import Path
+
+from evaluation.load_cases import load_validation_question_set
 from evaluation.run_embedding_benchmark import benchmark_embedding_retrieval
 from retrieval.embedding_service import EmbeddingService
 
@@ -24,3 +28,15 @@ def test_embedding_benchmark_reports_retrieval_metrics():
     assert "top1_accuracy" in report
     assert "topk_accuracy" in report
     assert report["results"][0]["query_id"] == "q1"
+
+
+def test_load_validation_question_set_requires_expected_shape():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        fixture = Path(tmpdir) / "validation.json"
+        fixture.write_text(
+            '{"question_set_id":"legal-set-v1","questions":[{"question_id":"q1"}]}',
+            encoding="utf-8",
+        )
+        loaded = load_validation_question_set(str(fixture))
+        assert loaded["question_set_id"] == "legal-set-v1"
+        assert loaded["questions"][0]["question_id"] == "q1"

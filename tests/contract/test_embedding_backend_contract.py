@@ -14,7 +14,7 @@ class FakeClient:
         self.healthy = healthy
         self.calls: list[list[str]] = []
 
-    def embed(self, texts: list[str]) -> list[list[float]]:
+    def embed(self, texts: list[str], *, task: str = "retrieval.query") -> list[list[float]]:
         self.calls.append(texts)
         if not self.healthy:
             raise RuntimeError(f"{self.name} unavailable")
@@ -82,3 +82,13 @@ def test_local_only_raises_when_local_backend_is_unhealthy():
         assert "Local backend unavailable" in str(exc)
     else:  # pragma: no cover - defensive
         raise AssertionError("Expected local_only routing to fail")
+
+
+def test_runtime_contour_metadata_resolves_operator_managed_defaults():
+    from app.settings import AppSettings
+    from orchestration.answer_service import resolve_runtime_backend_metadata
+
+    settings = AppSettings()
+    metadata = resolve_runtime_backend_metadata("operator_managed", settings)
+    assert metadata["effective_llm_backend"] == "operator_remote"
+    assert metadata["effective_embedding_backend"] == "llama_server_local"

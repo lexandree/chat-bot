@@ -219,3 +219,4 @@ Task: "Add local health-check and recovery hysteresis logic in src/retrieval/bac
 - `[US1]`, `[US2]`, `[US3]` map directly to the feature spec
 - No local Jina runtime should be assumed during implementation or validation unless explicitly confirmed by the operator
 - Large embedding writes should use the direct Neo4j path, not MCP
+- MCP availability is optional and should not be treated as a prerequisite for implementation or validation

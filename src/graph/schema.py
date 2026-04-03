@@ -15,9 +15,19 @@ CONSTRAINT_QUERIES = [
     "CREATE CONSTRAINT authority_id IF NOT EXISTS FOR (n:Authority) REQUIRE n.authority_id IS UNIQUE",
     "CREATE CONSTRAINT user_query_id IF NOT EXISTS FOR (n:UserQuery) REQUIRE n.query_id IS UNIQUE",
     "CREATE CONSTRAINT claim_id IF NOT EXISTS FOR (n:ObservationClaim) REQUIRE n.claim_id IS UNIQUE",
+    "CREATE CONSTRAINT source_document_id IF NOT EXISTS FOR (n:SourceDocument) REQUIRE n.source_id IS UNIQUE",
+    "CREATE CONSTRAINT source_fragment_id IF NOT EXISTS FOR (n:SourceFragment) REQUIRE n.fragment_id IS UNIQUE",
+    "CREATE CONSTRAINT candidate_entity_id IF NOT EXISTS FOR (n:CandidateEntity) REQUIRE n.candidate_entity_id IS UNIQUE",
+    "CREATE CONSTRAINT candidate_claim_id IF NOT EXISTS FOR (n:CandidateClaim) REQUIRE n.candidate_claim_id IS UNIQUE",
+    "CREATE CONSTRAINT enrichment_run_id IF NOT EXISTS FOR (n:EnrichmentRun) REQUIRE n.run_id IS UNIQUE",
+    "CREATE CONSTRAINT validation_question_set_id IF NOT EXISTS FOR (n:ValidationQuestionSet) REQUIRE n.question_set_id IS UNIQUE",
+    "CREATE CONSTRAINT validation_question_id IF NOT EXISTS FOR (n:ValidationQuestion) REQUIRE n.question_id IS UNIQUE",
+    "CREATE CONSTRAINT validation_run_result_id IF NOT EXISTS FOR (n:ValidationRunResult) REQUIRE n.validation_result_id IS UNIQUE",
 ]
 
 VECTOR_INDEX_SPECS = [
+    ("source_document_embedding", "SourceDocument"),
+    ("source_fragment_embedding", "SourceFragment"),
     ("knowledge_source_embedding", "KnowledgeSource"),
     ("legal_norm_embedding", "LegalNorm"),
     ("procedure_embedding", "Procedure"),

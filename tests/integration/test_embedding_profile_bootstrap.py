@@ -1,5 +1,6 @@
 from graph.direct_writer import DirectGraphWriter
 from graph.neo4j_client import Neo4jClient
+from graph.repositories import build_bulk_enrichment_repositories
 from graph.schema import build_schema_queries
 from retrieval.embedding_profile import EmbeddingProfile
 
@@ -32,3 +33,10 @@ def test_direct_writer_upserts_profile_and_embedding():
     assert len(client.executed_queries) == 2
     assert "EmbeddingProfile" in client.executed_queries[0][0]
     assert "EMBEDDED_WITH" in client.executed_queries[1][0]
+
+
+def test_bulk_repositories_include_validation_and_run_entities():
+    repos = build_bulk_enrichment_repositories(Neo4jClient("bolt://localhost:7687", "neo4j", "test"))
+    assert "enrichment_run" in repos
+    assert repos["candidate_claim"].label == "CandidateClaim"
+    assert repos["validation_question_set"].key_field == "question_set_id"

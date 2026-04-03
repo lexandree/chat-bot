@@ -110,6 +110,15 @@ future user answers as trusted support.
 - What happens when multiple users in the same conversation create overlapping
   context that must not leak between them?
 
+### Grounding and truth boundary
+
+The system treats retrieved and cited source material as the truth boundary.
+LLM outputs are allowed to vary across runs and providers as long as they remain
+grounded in the available source text, preserve provenance, and pass the
+applicable review or trust-state checks. Embedding backends are held to a
+stricter standard: they may vary operationally, but only if they remain
+compatible with the validated retrieval contract.
+
 ## Requirements *(mandatory)*
 
 ### Functional Requirements

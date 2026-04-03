@@ -15,6 +15,15 @@ repeating trial-and-error.
 - Graph writes use local-only embedding generation in `002`.
 - User-query failover does not change the local-only rule for stored graph
   embeddings.
+- `003` adds legal-first bulk-enrichment artifacts:
+  - `SourceDocument`
+  - `SourceFragment`
+  - `CandidateEntity`
+  - `CandidateClaim`
+  - `EnrichmentRun`
+  - `ValidationQuestionSet`
+  - `ValidationQuestion`
+  - `ValidationRunResult`
 
 ## Current Embedding Contract In Neo4j
 
@@ -83,12 +92,15 @@ Useful for:
 - schema inspection
 - small Cypher changes
 - validation queries
+- optional local developer tooling only
 
 Limitation discovered in practice:
 
 - very large parameter payloads can be truncated or become impractical through
   MCP tooling
 - large vector writes are risky through MCP alone
+- sandboxed agent environments may be unable to reach AuraDB or host-local
+  helper services through MCP even when direct host access works
 
 ## Important Practical Finding
 
@@ -97,8 +109,20 @@ not reliable enough for bulk seed writes. One attempted write ended up truncated
 
 Safe rule:
 
-- use MCP for inspection and small mutations
+- use MCP only when it is convenient and actually available
 - use a direct Neo4j client or Aura HTTP query API for large vector writes
+- do not block development or operations on MCP availability
+
+## Preferred Access Paths
+
+Use these access paths in order of importance:
+
+1. official Neo4j driver for application code, ingestion, and operational
+   scripts
+2. Aura HTTP `query/v2` for large writes and environments where the direct
+   driver is not the best fit
+3. Neo4j Browser or `cypher-shell` for manual inspection and admin work
+4. MCP only as optional inspection tooling
 
 ## Aura HTTP Query API
 
@@ -243,6 +267,12 @@ Reindex if any of these change:
 
 - Neo4j is both graph DB and vector DB for this project stage.
 - No separate vector database is required yet.
+- For `003`, treat source documents and source fragments as the provenance
+  anchor for all extracted candidate knowledge.
+- Keep `CandidateEntity` and `CandidateClaim` reviewable by default.
+- Persist `EnrichmentRun` metadata even for incomplete or resumed runs.
+- Validation artifacts may stay file-backed for the first slice, but the graph
+  schema should remain ready for eventual persistence of validation records.
 - Use Neo4j vector indexes as retrieval entry points.
 - Keep profile metadata separate from node payloads.
 
