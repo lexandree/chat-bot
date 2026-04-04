@@ -21,7 +21,7 @@
 
 ### LegalSection
 - **Purpose**: Version-aware legal unit resolvable from explicit citations such
-  as `§ 6 StAG`.
+  as `§ 4 AufenthG`.
 - **Fields**:
   - `section_id`
   - `law_code`
@@ -170,7 +170,7 @@
 - `(:LegalSection)-[:HAS_FRAGMENT]->(:LegalFragment)`
 - `(:LegalSection)-[:HAS_REFERENCE]->(:LegalReference)`
 - `(:LegalSection)-[:CITES]->(:LegalSection)`
-- `(:LegalSection)-[:DEFINES]->(:LegalSection|:Concept)`
+- `(:LegalSection)-[:DEFINES]->(:LegalSection)`
 - `(:LegalSection)-[:EXCEPTION_TO]->(:LegalSection)`
 - `(:LegalSection)-[:AMENDS]->(:LegalSection)`
 - `(:LegalSection)-[:SUPERSEDED_BY]->(:LegalSection)`
@@ -205,3 +205,6 @@
 - Proposition candidates must remain reviewable down to fragment-level support.
 - The first slice must preserve one proposition contract across runtime
   contours even when outputs differ semantically.
+- The first slice does not introduce standalone `Concept` nodes; concept
+  normalization remains deferred until after the structural baseline and
+  proposition extraction are measured.

@@ -22,13 +22,27 @@ Provide the shortest path to validate the first `004` slice:
   - operator-managed notebook LLM plus local Jina-compatible embeddings
   - or managed paid LLM plus the same graph-write embedding contract
 
+## Runtime policy
+
+- Treat operator-managed Colab or Kaggle execution as the canonical first-pass
+  contour for `004`.
+- Keep managed paid APIs contract-compatible in parallel, but do not make
+  full-corpus paid inference a prerequisite for first-slice validation.
+- Use managed APIs first for smoke, fixture, or small-sample runs until the
+  extraction contract and notebook workflow are stable enough to justify larger
+  token spend.
+- For the first `004` slice, the preferred managed smoke path is the fixed
+  validation fixture rather than a full-corpus paid run.
+
 ## Preflight
 
 1. Confirm Neo4j is reachable and not paused.
 2. Confirm notebook or local environment can reach the home-GPU embedding
    runtime if the operator-managed contour is used.
 3. Confirm the selected legal corpus includes the laws needed for the first
-   structural baseline tests such as exact section references.
+   structural baseline tests such as exact section references. First-pass
+   examples should come from the currently loaded corpus, for example
+   `§ 4 AufenthG`.
 4. Confirm the validation set includes:
    - direct section cites
    - amendment or version links
@@ -45,13 +59,13 @@ Provide the shortest path to validate the first `004` slice:
    - typed legal references
    - bounded traversal policy
 3. Validate exact reference resolution against explicit references such as
-   `§ 6 StAG`.
+   `§ 4 AufenthG`.
 4. Run the structural baseline validation set.
 
 ## Semantic workflow
 
 1. Run the LLM-backed proposition extraction workflow over the selected legal
-   corpus.
+   corpus on the operator-managed notebook contour.
 2. Persist proposition candidates in `pending` review state.
 3. Keep the minimum structured output contract:
    - proposition text
@@ -59,6 +73,12 @@ Provide the shortest path to validate the first `004` slice:
    - supporting source citations
    - structural parent references
 4. Run the same validation set in semantic-enriched mode.
+5. If a managed paid contour is available, run only a bounded smoke or fixture
+   pass until there is a reason to spend full-corpus token budget.
+6. Apply the first-slice semantic disposition policy:
+   - structurally invalid outputs -> reject
+   - weakly grounded outputs -> flag
+   - ambiguous or duplicate outputs -> isolate
 
 ## Comparison rules
 
@@ -80,6 +100,12 @@ For operator-managed Colab or Kaggle runs:
 - prefer notebook-native execution and notebook progress display over raw
   subprocess-only output
 
+For managed paid API runs:
+
+- keep the same output schema and provenance contract
+- prefer small fixtures or sampled corpus slices first
+- record the effective provider, model id, and prompt or policy version
+
 ## Validation checks
 
 Confirm that:
@@ -88,6 +114,8 @@ Confirm that:
 - typed legal edges are present for the mandatory first-slice relation set
 - traversal follows the bounded policy
 - proposition candidates remain reviewable and grounded
+- invalid outputs are rejected, weakly grounded outputs are flagged, and
+  ambiguous duplicates remain isolated but auditable
 - semantic enrichment improves usefulness over the structural baseline where the
   validation set expects it
 

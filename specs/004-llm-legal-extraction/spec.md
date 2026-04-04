@@ -18,14 +18,14 @@ must first establish a legal graph baseline that is stronger than the `003`
 scaffold.
 
 **Independent Test**: Can be fully tested by loading a bounded legal corpus and
-verifying that exact references such as `§ 6 StAG` resolve to the correct node,
+verifying that exact references such as `§ 4 AufenthG` resolve to the correct node,
 that explicit legal citations become typed graph edges, and that shallow graph
 traversal returns the expected directly connected legal context.
 
 **Acceptance Scenarios**:
 
 1. **Given** a loaded legal corpus, **When** a user asks for an exact legal
-   reference such as `§ 6 StAG`, **Then** the system resolves the matching
+   reference such as `§ 4 AufenthG`, **Then** the system resolves the matching
    legal unit without requiring semantic inference.
 2. **Given** a legal section cites or amends another section, **When** the
    structural graph is built, **Then** the system stores that explicit relation
@@ -75,9 +75,10 @@ the same output schema and provenance model.
 and a higher-reliability path for later scaling, but both must remain
 comparable and auditable.
 
-**Independent Test**: Can be tested by running the same bounded corpus through
-both allowed contours and verifying that outputs share one schema, one
-provenance model, and contour-specific metadata.
+**Independent Test**: Can be tested by running the full bounded corpus through
+the operator-managed contour, then verifying on a bounded managed-contour smoke
+run that outputs share one schema, one provenance model, and contour-specific
+metadata without requiring a full paid-corpus pass.
 
 **Acceptance Scenarios**:
 
@@ -90,6 +91,9 @@ provenance model, and contour-specific metadata.
 3. **Given** an operator-managed run depends on a remote notebook runtime,
    **When** the LLM runtime is interrupted, **Then** the workflow can resume or
    restart without losing auditability of completed work.
+4. **Given** paid managed APIs have scarce token budgets, **When** the first
+   `004` slice is accepted, **Then** acceptance does not require a full-corpus
+   managed run.
 
 ### Edge Cases
 
@@ -132,13 +136,26 @@ provenance model, and contour-specific metadata.
   structural parent references.
 - **FR-006**: The system MUST reject, isolate, or flag extraction outputs that
   are structurally invalid or inadequately grounded.
+- **FR-006a**: Structurally invalid extraction outputs MUST be rejected;
+  structurally valid but weakly grounded outputs MUST be flagged; ambiguous,
+  overlapping, or duplicate candidates MAY be isolated while remaining
+  auditable in run records.
 - **FR-007**: The system MUST record the effective runtime contour, LLM
   backend, embedding backend, model identifier, and extraction-policy or prompt
   version for each extraction run.
 - **FR-008**: The system MUST support the same extraction contract across an
   operator-managed contour and a managed contour.
+- **FR-008a**: The first `004` acceptance path MUST be executable through the
+  operator-managed notebook contour without requiring full-corpus managed paid
+  inference.
 - **FR-009**: The operator-managed contour MUST support remote notebook-style
   execution without changing the source-grounding or review contract.
+- **FR-009a**: The managed contour MUST remain contract-compatible, but the
+  first `004` slice MAY validate it through bounded smoke or fixture runs
+  instead of a full paid-corpus pass.
+- **FR-009b**: The first managed-contour smoke validation MUST use the fixed
+  `004` validation fixture or an explicitly bounded subset derived from it
+  rather than a full-corpus paid run.
 - **FR-010**: The extraction workflow MUST remain resumable or restart-safe for
   interrupted runs.
 - **FR-011**: The system MUST keep all new LLM-derived candidates out of
@@ -197,10 +214,16 @@ provenance model, and contour-specific metadata.
 - **A-002**: The primary early development contour for `004` is
   operator-managed remote GPU execution through Colab-style or Kaggle-style
   notebooks.
+- **A-002a**: Managed paid APIs remain a secondary contour for compatibility and
+  later production-facing operation, but the first measured `004` slice should
+  avoid spending scarce paid-token budget on full-corpus experimentation.
 - **A-003**: The local Jina-compatible embedding path validated in `003`
   remains the graph-write embedding path for `004`.
 - **A-004**: The first `004` slice should stay bounded to the current legal
   corpus rather than expanding the source families immediately.
+- **A-004a**: First-slice acceptance examples should use references present in
+  the currently loaded bounded corpus; `StAG` remains a later expansion target
+  unless the corpus is extended accordingly.
 - **A-005**: The system does not need identical outputs across LLM contours;
   it needs grounded, reviewable, policy-compliant outputs.
 - **A-006**: The baseline for `004` is not the raw `003` scaffold alone but a
