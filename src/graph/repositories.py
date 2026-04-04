@@ -49,3 +49,20 @@ def build_bulk_enrichment_repositories(client: Neo4jClient) -> dict[str, GraphRe
             client, "ValidationRunResult", "validation_result_id"
         ),
     }
+
+
+def build_legal_extraction_repositories(client: Neo4jClient) -> dict[str, GraphRepository]:
+    return {
+        "legal_act": GraphRepository(client, "LegalAct", "law_code"),
+        "legal_section": GraphRepository(client, "LegalSection", "section_id"),
+        "legal_fragment": GraphRepository(client, "LegalFragment", "fragment_id"),
+        "legal_reference": GraphRepository(client, "LegalReference", "reference_id"),
+        "proposition_candidate": GraphRepository(
+            client, "PropositionCandidate", "proposition_candidate_id"
+        ),
+        "proposition_support": GraphRepository(client, "PropositionSupport", "support_id"),
+        "extraction_run": GraphRepository(client, "ExtractionRun", "run_id"),
+        "validation_case_set": GraphRepository(client, "ValidationCaseSet", "validation_set_id"),
+        "validation_case": GraphRepository(client, "ValidationCase", "case_id"),
+        "validation_result": GraphRepository(client, "ValidationResult", "validation_result_id"),
+    }

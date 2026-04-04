@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from app.settings import AppSettings
+from retrieval.legal_reference_resolver import resolve_exact_reference
+from retrieval.legal_traversal import traverse_structural_context
 from .clarification_service import build_clarification_response, needs_clarification
 from retrieval.trust_filter import filter_trusted_claims
 
@@ -62,3 +64,41 @@ def synthesize_answer(grounding_bundle: dict[str, object]) -> dict[str, object]:
         "trusted": True,
         "trusted_claim_count": len(trusted_claims),
     }
+
+
+def resolve_structural_legal_answer(
+    *,
+    query_text: str,
+    sections: list[dict[str, object]],
+    edges: list[dict[str, object]],
+    default_law_code: str | None = None,
+    as_of: str | None = None,
+) -> dict[str, object] | None:
+    resolved = resolve_exact_reference(
+        sections,
+        query_text,
+        as_of=as_of,
+        default_law_code=default_law_code,
+    )
+    if resolved is None:
+        return None
+    related = traverse_structural_context(
+        str(resolved["section_id"]),
+        sections_by_id={str(section["section_id"]): section for section in sections},
+        edges=edges,
+    )
+    return {
+        "kind": "legal_reference",
+        "section": resolved,
+        "related_sections": related,
+        "citations": [resolved, *related],
+    }
+
+
+def attach_semantic_candidates(
+    grounding_bundle: dict[str, object],
+    proposition_candidates: list[dict[str, object]],
+) -> dict[str, object]:
+    updated = dict(grounding_bundle)
+    updated["claims"] = [*grounding_bundle.get("claims", []), *proposition_candidates]
+    return updated

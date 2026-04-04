@@ -124,18 +124,41 @@ enrichment is considered.
 **Decision**: The primary early runtime contour for `004` remains
 operator-managed notebook execution through Colab-style or Kaggle-style
 sessions, while preserving the local Jina-compatible graph-write embedding path.
+Managed paid APIs remain a secondary contour and should first be exercised with
+small smoke or fixture runs rather than mandatory full-corpus evaluation.
 
 **Rationale**: This is already operationally proven in `003`, lowers iteration
 cost, and keeps the semantic extraction work on the path where the team will
-actually use it first.
+actually use it first. It also avoids treating scarce paid-token budgets as a
+precondition for first-slice progress.
 
 **Alternatives considered**:
 - Managed paid runtime first: simpler in some respects, but less aligned with
-  the current iteration workflow.
+  the current iteration workflow and unnecessarily expensive for early
+  experimentation.
 - Fully local LLM runtime first: rejected because the current strongest GPU
   path is notebook-oriented.
 
-## Decision 8: Defer ranking and GDS-heavy optimizations until after the first measured baseline
+## Decision 8: Carry notebook and managed contours in parallel, but not at equal evaluation depth
+
+**Decision**: `004` should preserve a managed-API contour in the design and
+contracts from day one, but the first measured slice should require only:
+
+- full-corpus evaluation on the operator-managed notebook contour
+- bounded smoke or fixture validation on the managed contour
+
+**Rationale**: This keeps the system honest about future production-facing API
+use without making expensive external inference the gating factor for day-to-day
+development and debugging.
+
+**Alternatives considered**:
+- Ignore managed APIs entirely until much later: rejected because it would
+  increase future integration risk.
+- Require equal full-corpus evaluation on both contours from day one: rejected
+  because it would waste scarce paid-token budget before the extraction contract
+  and notebook workflow stabilize.
+
+## Decision 9: Defer ranking and GDS-heavy optimizations until after the first measured baseline
 
 **Decision**: The following remain explicitly out of the first completion slice:
 

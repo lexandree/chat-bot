@@ -104,6 +104,30 @@
 10. If review load becomes too high relative to bounded validation benefit,
     treat that as a `no-go` signal for expanding the pipeline.
 
+## Legal Extraction `004`
+
+1. Treat the structural legal graph baseline as the semantic comparison point.
+2. Run full-corpus semantic extraction first on the operator-managed notebook
+   contour.
+3. Keep managed paid validation bounded by:
+   - the fixed `004` validation fixture
+   - or an explicitly smaller subset
+4. Enforce `LEGAL_MANAGED_SMOKE_LIMIT` for managed runs.
+5. Record for every semantic extraction run:
+   - runtime contour
+   - effective LLM backend
+   - effective embedding backend
+   - LLM model id
+   - embedding model id
+   - prompt or extraction-policy version
+   - processed/skipped/failed counts
+6. Persist proposition candidates as untrusted-by-default.
+7. Reject invalid outputs instead of silently coercing them.
+8. Flag weakly grounded outputs and keep them out of trusted answer support.
+9. Isolate ambiguous or duplicate outputs and keep them auditable.
+10. Create review tasks for persisted proposition candidates before any trusted
+    promotion.
+
 ## Model Semantics
 
 1. Treat embeddings as contract-bound artifacts.

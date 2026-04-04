@@ -33,5 +33,22 @@ class ReviewTaskRepository:
         }
         return self.save(task)
 
+    def create_proposition_review_task(
+        self,
+        *,
+        proposition_candidate_id: str,
+        run_id: str,
+        assigned_reviewer: str = "moderator",
+    ) -> dict[str, object]:
+        task = {
+            "review_task_id": str(uuid4()),
+            "proposition_candidate_id": proposition_candidate_id,
+            "run_id": run_id,
+            "assigned_reviewer": assigned_reviewer,
+            "status": "pending",
+            "candidate_type": "proposition_candidate",
+        }
+        return self.save(task)
+
     def list_tasks(self) -> list[dict[str, object]]:
         return list(self._tasks.values())

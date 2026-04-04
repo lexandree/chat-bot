@@ -17,7 +17,9 @@ proposition extraction on top of that baseline. The first `004` slice is judged
 not against raw `003`, but against this structural legal baseline. It must run
 through operator-managed notebook runtimes first, preserve source-grounded
 reviewability, and ship with a fixed legal validation harness that can measure
-both structural and semantic quality.
+both structural and semantic quality. Managed paid APIs remain a secondary
+contour for bounded compatibility checks and later production-facing use, not
+the primary first-pass acceptance path.
 
 ## Technical Context
 
@@ -36,7 +38,8 @@ previews, validation fixtures, and run reports
 **Validation**: spec consistency review, unit tests for citation parsing and
 traversal policy, integration tests for structural lookup and proposition
 reviewability, notebook walkthrough on the legal XML corpus, fixed legal
-validation set with structural and semantic checks  
+validation set with structural and semantic checks, and bounded managed-contour
+smoke validation instead of mandatory full-corpus paid runs  
 **Target Environment**: Linux development machines, Colab or Kaggle notebooks,
 AuraDB or equivalent Neo4j, home-GPU embedding runtime reachable through relay
 host forwarding  
@@ -45,12 +48,14 @@ LLM semantics are considered; all LLM outputs remain reviewable and untrusted by
 default; online traversal must stay bounded by depth, relation whitelist, and
 fanout; the first slice must not depend on learning-to-rank, cross-encoder
 reranking, hypothetical question nodes, or heavy online GDS; `003` embedding
-contract remains unchanged  
+contract remains unchanged; scarce paid-token budgets must not gate first-slice
+completion  
 **Scale/Scope**: the currently loaded legal XML corpus, first structural support
 for direct section cites plus amendment or version links plus exception or
 condition references, one minimum proposition output contract, one notebook-first
-operator path, one fixed legal validation set, and one baseline-vs-enriched
-comparison against the structural legal graph baseline
+operator path, one bounded managed-API smoke path, one fixed legal validation
+set, and one baseline-vs-enriched comparison against the structural legal graph
+baseline
 
 **Structural Baseline Contract**: `004` does not start from a blank graph. It
 starts from a structural legal baseline that must resolve exact section
@@ -70,6 +75,13 @@ provided by the user or evaluation case.
 **Deferred Optimization Contract**: Learning-to-rank, cross-encoder reranking,
 hypothetical question nodes, and heavy online GDS traversal are explicitly
 deferred. The first slice must be good enough to measure without them.
+
+**Runtime Contour Contract**: `004` must carry two contours in parallel:
+- operator-managed notebook execution is the canonical first-pass development,
+  debugging, and full-corpus evaluation path
+- managed paid APIs remain schema-compatible and production-relevant, but are
+  validated with bounded smoke or fixture runs until there is a reason to spend
+  larger token budgets
 
 ## Constitution Check
 
@@ -166,7 +178,9 @@ instead of introducing a separate extraction service in the first `004` slice.
 5. Define the legal validation contract for structural and semantic evaluation.
 6. Record the design in `data-model.md`.
 7. Write operator-facing `quickstart.md` for notebook-first execution.
-8. Run `/home/admin2/chat_bot/.specify/scripts/bash/update-agent-context.sh codex`
+8. Define the minimum managed-API smoke-validation path that preserves contract
+   compatibility without requiring a full paid-corpus run.
+9. Run `/home/admin2/chat_bot/.specify/scripts/bash/update-agent-context.sh codex`
    after the design artifacts are stable.
 
 ### Phase 2: Implementation sequencing
@@ -185,7 +199,9 @@ instead of introducing a separate extraction service in the first `004` slice.
 7. Compare:
    - structural legal baseline only
    - structural baseline plus proposition extraction
-8. Decide whether the semantic layer justifies later reranking and GDS work.
+8. Add a bounded managed-API smoke path that proves contract compatibility on a
+   small fixture or sample corpus without requiring full paid evaluation.
+9. Decide whether the semantic layer justifies later reranking and GDS work.
 
 ### Phase 3: Deferred optimization gate
 

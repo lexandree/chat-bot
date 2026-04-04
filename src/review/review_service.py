@@ -45,3 +45,17 @@ def build_candidate_review_task(
         "status": "pending",
         "review_state": item.get("review_state", "pending"),
     }
+
+
+def build_proposition_review_task(
+    item: dict[str, object],
+    *,
+    assigned_reviewer: str = "moderator",
+) -> dict[str, object]:
+    return {
+        "proposition_candidate_id": item.get("proposition_candidate_id"),
+        "run_id": item.get("run_id"),
+        "assigned_reviewer": assigned_reviewer,
+        "status": "pending",
+        "review_state": item.get("review_state", "pending"),
+    }

@@ -23,9 +23,20 @@ CONSTRAINT_QUERIES = [
     "CREATE CONSTRAINT validation_question_set_id IF NOT EXISTS FOR (n:ValidationQuestionSet) REQUIRE n.question_set_id IS UNIQUE",
     "CREATE CONSTRAINT validation_question_id IF NOT EXISTS FOR (n:ValidationQuestion) REQUIRE n.question_id IS UNIQUE",
     "CREATE CONSTRAINT validation_run_result_id IF NOT EXISTS FOR (n:ValidationRunResult) REQUIRE n.validation_result_id IS UNIQUE",
+    "CREATE CONSTRAINT legal_act_law_code IF NOT EXISTS FOR (n:LegalAct) REQUIRE n.law_code IS UNIQUE",
+    "CREATE CONSTRAINT legal_section_id IF NOT EXISTS FOR (n:LegalSection) REQUIRE n.section_id IS UNIQUE",
+    "CREATE CONSTRAINT legal_fragment_id IF NOT EXISTS FOR (n:LegalFragment) REQUIRE n.fragment_id IS UNIQUE",
+    "CREATE CONSTRAINT legal_reference_id IF NOT EXISTS FOR (n:LegalReference) REQUIRE n.reference_id IS UNIQUE",
+    "CREATE CONSTRAINT proposition_candidate_id IF NOT EXISTS FOR (n:PropositionCandidate) REQUIRE n.proposition_candidate_id IS UNIQUE",
+    "CREATE CONSTRAINT proposition_support_id IF NOT EXISTS FOR (n:PropositionSupport) REQUIRE n.support_id IS UNIQUE",
+    "CREATE CONSTRAINT extraction_run_id IF NOT EXISTS FOR (n:ExtractionRun) REQUIRE n.run_id IS UNIQUE",
+    "CREATE CONSTRAINT validation_case_set_id IF NOT EXISTS FOR (n:ValidationCaseSet) REQUIRE n.validation_set_id IS UNIQUE",
+    "CREATE CONSTRAINT validation_case_id IF NOT EXISTS FOR (n:ValidationCase) REQUIRE n.case_id IS UNIQUE",
+    "CREATE CONSTRAINT validation_result_id IF NOT EXISTS FOR (n:ValidationResult) REQUIRE n.validation_result_id IS UNIQUE",
 ]
 
 VECTOR_INDEX_SPECS = [
+    ("legal_fragment_embedding", "LegalFragment"),
     ("source_document_embedding", "SourceDocument"),
     ("source_fragment_embedding", "SourceFragment"),
     ("knowledge_source_embedding", "KnowledgeSource"),

@@ -19,9 +19,9 @@ semantic walkthrough, and a bounded managed-contour smoke validation path.
 
 **Purpose**: Confirm the `004` execution surface, validation scope, and runtime policy
 
-- [ ] T001 Capture the synchronized `004` structural-baseline scope and runtime-contour policy in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/plan.md`
-- [ ] T002 Record notebook-first versus managed-smoke execution expectations in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/quickstart.md`
-- [ ] T003 [P] Capture the `004` research decisions and deferred optimization boundaries in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/research.md`
+- [x] T001 Capture the synchronized `004` structural-baseline scope and runtime-contour policy in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/plan.md`
+- [x] T002 Record notebook-first versus managed-smoke execution expectations in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/quickstart.md`
+- [x] T003 [P] Capture the `004` research decisions and deferred optimization boundaries in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/research.md`
 
 ---
 
@@ -31,16 +31,16 @@ semantic walkthrough, and a bounded managed-contour smoke validation path.
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Align `004` runtime-contour settings, managed-smoke limits, and temporal defaults in `/home/admin2/chat_bot/src/app/settings.py`
-- [ ] T005 Extend structural-legal schema support for `LegalAct`, `LegalSection`, `LegalFragment`, `LegalReference`, `PropositionCandidate`, `PropositionSupport`, `ExtractionRun`, `ValidationCaseSet`, `ValidationCase`, and `ValidationResult` in `/home/admin2/chat_bot/src/graph/schema.py`
-- [ ] T006 [P] Add `004` type definitions and repository primitives for structural legal nodes, typed legal edges, and extraction runs in `/home/admin2/chat_bot/src/graph/types.py` and `/home/admin2/chat_bot/src/graph/repositories.py`
-- [ ] T007 [P] Implement explicit legal citation normalization and parsing primitives in `/home/admin2/chat_bot/src/ingestion/legal_reference_parser.py`
-- [ ] T008 [P] Implement structural lookup and bounded traversal helpers in `/home/admin2/chat_bot/src/retrieval/legal_reference_resolver.py` and `/home/admin2/chat_bot/src/retrieval/legal_traversal.py`
-- [ ] T009 Implement fixed `004` validation-set loading support in `/home/admin2/chat_bot/src/evaluation/load_cases.py`
-- [ ] T010 [P] Create the first fixed `004` validation fixture in `/home/admin2/chat_bot/tests/fixtures/legal_extraction_validation_cases.json`
-- [ ] T011 [P] Add unit coverage for `004` settings, schema bootstrap, citation parsing, and traversal policy in `/home/admin2/chat_bot/tests/unit/test_settings.py`, `/home/admin2/chat_bot/tests/unit/test_graph_schema.py`, `/home/admin2/chat_bot/tests/unit/test_legal_reference_parser.py`, and `/home/admin2/chat_bot/tests/unit/test_legal_traversal_policy.py`
-- [ ] T012 [P] Add contract coverage for the structural baseline and validation contracts in `/home/admin2/chat_bot/tests/contract/test_legal_structural_baseline_contract.py` and `/home/admin2/chat_bot/tests/contract/test_legal_validation_contract.py`
-- [ ] T013 [P] Add integration coverage for `004` schema initialization and validation fixture loading in `/home/admin2/chat_bot/tests/integration/test_legal_validation_bootstrap.py`
+- [x] T004 Align `004` runtime-contour settings, managed-smoke limits, and temporal defaults in `/home/admin2/chat_bot/src/app/settings.py`
+- [x] T005 Extend structural-legal schema support for `LegalAct`, `LegalSection`, `LegalFragment`, `LegalReference`, `PropositionCandidate`, `PropositionSupport`, `ExtractionRun`, `ValidationCaseSet`, `ValidationCase`, and `ValidationResult` in `/home/admin2/chat_bot/src/graph/schema.py`
+- [x] T006 [P] Add `004` type definitions and repository primitives for structural legal nodes, typed legal edges, and extraction runs in `/home/admin2/chat_bot/src/graph/types.py` and `/home/admin2/chat_bot/src/graph/repositories.py`
+- [x] T007 [P] Implement explicit legal citation normalization and parsing primitives in `/home/admin2/chat_bot/src/ingestion/legal_reference_parser.py`
+- [x] T008 [P] Implement structural lookup and bounded traversal helpers in `/home/admin2/chat_bot/src/retrieval/legal_reference_resolver.py` and `/home/admin2/chat_bot/src/retrieval/legal_traversal.py`
+- [x] T009 Implement fixed `004` validation-set loading support in `/home/admin2/chat_bot/src/evaluation/load_cases.py`
+- [x] T010 [P] Create the first fixed `004` validation fixture in `/home/admin2/chat_bot/tests/fixtures/legal_extraction_validation_cases.json`
+- [x] T011 [P] Add unit coverage for `004` settings, schema bootstrap, citation parsing, and traversal policy in `/home/admin2/chat_bot/tests/unit/test_settings.py`, `/home/admin2/chat_bot/tests/unit/test_graph_schema.py`, `/home/admin2/chat_bot/tests/unit/test_legal_reference_parser.py`, and `/home/admin2/chat_bot/tests/unit/test_legal_traversal_policy.py`
+- [x] T012 [P] Add contract coverage for the structural baseline and validation contracts in `/home/admin2/chat_bot/tests/contract/test_legal_structural_baseline_contract.py` and `/home/admin2/chat_bot/tests/contract/test_legal_validation_contract.py`
+- [x] T013 [P] Add integration coverage for `004` schema initialization and validation fixture loading in `/home/admin2/chat_bot/tests/integration/test_legal_validation_bootstrap.py`
 
 **Checkpoint**: Shared schema, parsing, settings, and validation primitives are ready for story work
 
@@ -54,21 +54,21 @@ semantic walkthrough, and a bounded managed-contour smoke validation path.
 
 ### Validation for User Story 1
 
-- [ ] T014 [P] [US1] Add integration coverage for exact legal reference resolution and current-version lookup in `/home/admin2/chat_bot/tests/integration/test_legal_structural_baseline.py`
-- [ ] T015 [P] [US1] Add integration coverage for typed legal edge creation and bounded traversal in `/home/admin2/chat_bot/tests/integration/test_legal_traversal_flow.py`
-- [ ] T016 [P] [US1] Add evaluation coverage for structural-baseline validation mode in `/home/admin2/chat_bot/tests/integration/test_legal_validation_cycle.py`
+- [x] T014 [P] [US1] Add integration coverage for exact legal reference resolution and current-version lookup in `/home/admin2/chat_bot/tests/integration/test_legal_structural_baseline.py`
+- [x] T015 [P] [US1] Add integration coverage for typed legal edge creation and bounded traversal in `/home/admin2/chat_bot/tests/integration/test_legal_traversal_flow.py`
+- [x] T016 [P] [US1] Add evaluation coverage for structural-baseline validation mode in `/home/admin2/chat_bot/tests/integration/test_legal_validation_cycle.py`
 
 ### Implementation for User Story 1
 
-- [ ] T017 [P] [US1] Implement structural legal node persistence and hierarchy loading in `/home/admin2/chat_bot/src/ingestion/legal_structure_builder.py`
-- [ ] T018 [P] [US1] Extend legal XML preview normalization with version-aware act and section mapping in `/home/admin2/chat_bot/src/ingestion/legal_xml_import.py`
-- [ ] T019 [US1] Implement `LegalReference` extraction and persistence from section text in `/home/admin2/chat_bot/src/ingestion/legal_structure_builder.py` and `/home/admin2/chat_bot/src/graph/repositories.py`
-- [ ] T020 [US1] Implement typed legal edge materialization for `CITES`, `DEFINES`, `EXCEPTION_TO`, `AMENDS`, and `SUPERSEDED_BY` in `/home/admin2/chat_bot/src/ingestion/legal_structure_builder.py`
-- [ ] T021 [US1] Implement exact-reference resolution with current and `as_of` lookup support in `/home/admin2/chat_bot/src/retrieval/legal_reference_resolver.py`
-- [ ] T022 [US1] Implement bounded traversal policy and structural context expansion in `/home/admin2/chat_bot/src/retrieval/legal_traversal.py` and `/home/admin2/chat_bot/src/retrieval/subgraph_builder.py`
-- [ ] T023 [US1] Integrate structural legal lookup into answer orchestration in `/home/admin2/chat_bot/src/orchestration/answer_service.py`
-- [ ] T024 [US1] Add structural-baseline execution and reporting entrypoints in `/home/admin2/chat_bot/src/evaluation/run_benchmark.py` and `/home/admin2/chat_bot/src/bot/main.py`
-- [ ] T025 [US1] Document the structural-baseline walkthrough and exact-reference checks in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/quickstart.md`
+- [x] T017 [P] [US1] Implement structural legal node persistence and hierarchy loading in `/home/admin2/chat_bot/src/ingestion/legal_structure_builder.py`
+- [x] T018 [P] [US1] Extend legal XML preview normalization with version-aware act and section mapping in `/home/admin2/chat_bot/src/ingestion/legal_xml_import.py`
+- [x] T019 [US1] Implement `LegalReference` extraction and persistence from section text in `/home/admin2/chat_bot/src/ingestion/legal_structure_builder.py` and `/home/admin2/chat_bot/src/graph/repositories.py`
+- [x] T020 [US1] Implement typed legal edge materialization for `CITES`, `DEFINES`, `EXCEPTION_TO`, `AMENDS`, and `SUPERSEDED_BY` in `/home/admin2/chat_bot/src/ingestion/legal_structure_builder.py`
+- [x] T021 [US1] Implement exact-reference resolution with current and `as_of` lookup support in `/home/admin2/chat_bot/src/retrieval/legal_reference_resolver.py`
+- [x] T022 [US1] Implement bounded traversal policy and structural context expansion in `/home/admin2/chat_bot/src/retrieval/legal_traversal.py` and `/home/admin2/chat_bot/src/retrieval/subgraph_builder.py`
+- [x] T023 [US1] Integrate structural legal lookup into answer orchestration in `/home/admin2/chat_bot/src/orchestration/answer_service.py`
+- [x] T024 [US1] Add structural-baseline execution and reporting entrypoints in `/home/admin2/chat_bot/src/evaluation/run_benchmark.py` and `/home/admin2/chat_bot/src/bot/main.py`
+- [x] T025 [US1] Document the structural-baseline walkthrough and exact-reference checks in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/quickstart.md`
 
 **Checkpoint**: The structural legal baseline resolves explicit legal references and returns bounded typed context without LLM inference
 
@@ -82,20 +82,20 @@ semantic walkthrough, and a bounded managed-contour smoke validation path.
 
 ### Validation for User Story 2
 
-- [ ] T026 [P] [US2] Add contract coverage for the proposition extraction output contract in `/home/admin2/chat_bot/tests/contract/test_legal_proposition_extraction_contract.py`
-- [ ] T027 [P] [US2] Add integration coverage for grounded proposition candidate persistence in `/home/admin2/chat_bot/tests/integration/test_legal_proposition_extraction.py`
-- [ ] T028 [P] [US2] Add integration coverage for invalid output rejection, weak-grounding flagging, and ambiguous-output isolation in `/home/admin2/chat_bot/tests/integration/test_legal_extraction_review_boundary.py`
+- [x] T026 [P] [US2] Add contract coverage for the proposition extraction output contract in `/home/admin2/chat_bot/tests/contract/test_legal_proposition_extraction_contract.py`
+- [x] T027 [P] [US2] Add integration coverage for grounded proposition candidate persistence in `/home/admin2/chat_bot/tests/integration/test_legal_proposition_extraction.py`
+- [x] T028 [P] [US2] Add integration coverage for invalid output rejection, weak-grounding flagging, and ambiguous-output isolation in `/home/admin2/chat_bot/tests/integration/test_legal_extraction_review_boundary.py`
 
 ### Implementation for User Story 2
 
-- [ ] T029 [P] [US2] Implement proposition candidate and support persistence adapters in `/home/admin2/chat_bot/src/review/claim_repository.py`
-- [ ] T030 [P] [US2] Implement the minimum prompt contract and structured response parser in `/home/admin2/chat_bot/src/ingestion/legal_proposition_extractor.py`
-- [ ] T031 [US2] Implement LLM-backed extraction orchestration over legal fragments in `/home/admin2/chat_bot/src/ingestion/legal_extraction_service.py`
-- [ ] T032 [US2] Implement invalid-output rejection, weak-grounding flagging, ambiguous-output isolation, and semantic run-status capture in `/home/admin2/chat_bot/src/ingestion/legal_extraction_service.py`
-- [ ] T033 [US2] Integrate pending review-task creation for proposition candidates in `/home/admin2/chat_bot/src/review/review_task_repository.py` and `/home/admin2/chat_bot/src/review/review_service.py`
-- [ ] T034 [US2] Enforce untrusted-by-default semantic candidates in `/home/admin2/chat_bot/src/retrieval/trust_filter.py` and `/home/admin2/chat_bot/src/orchestration/answer_service.py`
-- [ ] T035 [US2] Add semantic-enriched evaluation mode and result recording in `/home/admin2/chat_bot/src/evaluation/run_benchmark.py` and `/home/admin2/chat_bot/src/evaluation/load_cases.py`
-- [ ] T036 [US2] Document the semantic extraction walkthrough and reviewer grounding expectations in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/quickstart.md`
+- [x] T029 [P] [US2] Implement proposition candidate and support persistence adapters in `/home/admin2/chat_bot/src/review/claim_repository.py`
+- [x] T030 [P] [US2] Implement the minimum prompt contract and structured response parser in `/home/admin2/chat_bot/src/ingestion/legal_proposition_extractor.py`
+- [x] T031 [US2] Implement LLM-backed extraction orchestration over legal fragments in `/home/admin2/chat_bot/src/ingestion/legal_extraction_service.py`
+- [x] T032 [US2] Implement invalid-output rejection, weak-grounding flagging, ambiguous-output isolation, and semantic run-status capture in `/home/admin2/chat_bot/src/ingestion/legal_extraction_service.py`
+- [x] T033 [US2] Integrate pending review-task creation for proposition candidates in `/home/admin2/chat_bot/src/review/review_task_repository.py` and `/home/admin2/chat_bot/src/review/review_service.py`
+- [x] T034 [US2] Enforce untrusted-by-default semantic candidates in `/home/admin2/chat_bot/src/retrieval/trust_filter.py` and `/home/admin2/chat_bot/src/orchestration/answer_service.py`
+- [x] T035 [US2] Add semantic-enriched evaluation mode and result recording in `/home/admin2/chat_bot/src/evaluation/run_benchmark.py` and `/home/admin2/chat_bot/src/evaluation/load_cases.py`
+- [x] T036 [US2] Document the semantic extraction walkthrough and reviewer grounding expectations in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/quickstart.md`
 
 **Checkpoint**: The legal corpus produces reviewable proposition candidates grounded in fragments and structural legal parents
 
@@ -109,18 +109,18 @@ semantic walkthrough, and a bounded managed-contour smoke validation path.
 
 ### Validation for User Story 3
 
-- [ ] T037 [P] [US3] Add contract coverage for runtime-contour metadata and managed-smoke compatibility in `/home/admin2/chat_bot/tests/contract/test_legal_runtime_contour_contract.py`
-- [ ] T038 [P] [US3] Add integration coverage for operator-managed notebook execution and resume handling in `/home/admin2/chat_bot/tests/integration/test_legal_notebook_runtime.py`
-- [ ] T039 [P] [US3] Add integration coverage for bounded managed-contour smoke validation in `/home/admin2/chat_bot/tests/integration/test_legal_managed_smoke.py`
+- [x] T037 [P] [US3] Add contract coverage for runtime-contour metadata and managed-smoke compatibility in `/home/admin2/chat_bot/tests/contract/test_legal_runtime_contour_contract.py`
+- [x] T038 [P] [US3] Add integration coverage for operator-managed notebook execution and resume handling in `/home/admin2/chat_bot/tests/integration/test_legal_notebook_runtime.py`
+- [x] T039 [P] [US3] Add integration coverage for bounded managed-contour smoke validation in `/home/admin2/chat_bot/tests/integration/test_legal_managed_smoke.py`
 
 ### Implementation for User Story 3
 
-- [ ] T040 [P] [US3] Add `004` runtime-contour settings and managed-smoke limits in `/home/admin2/chat_bot/src/app/settings.py`
-- [ ] T041 [P] [US3] Implement contour-aware run planning and backend selection in `/home/admin2/chat_bot/src/ingestion/legal_extraction_service.py`
-- [ ] T042 [US3] Implement notebook-first execution helpers and resume-safe run state in `/home/admin2/chat_bot/src/ingestion/reindex_state.py` and `/home/admin2/chat_bot/src/ingestion/reindex_state_store.py`
-- [ ] T043 [US3] Implement the bounded managed-API smoke path using the fixed `004` validation fixture or an explicitly bounded subset in `/home/admin2/chat_bot/src/evaluation/run_benchmark.py`
-- [ ] T044 [US3] Persist effective contour, backend, and model metadata for notebook and managed runs in `/home/admin2/chat_bot/src/ingestion/legal_extraction_service.py` and `/home/admin2/chat_bot/src/graph/repositories.py`
-- [ ] T045 [US3] Document Colab or Kaggle full-eval execution versus managed-API smoke validation in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/quickstart.md` and `/home/admin2/chat_bot/AGENTS.md`
+- [x] T040 [P] [US3] Add `004` runtime-contour settings and managed-smoke limits in `/home/admin2/chat_bot/src/app/settings.py`
+- [x] T041 [P] [US3] Implement contour-aware run planning and backend selection in `/home/admin2/chat_bot/src/ingestion/legal_extraction_service.py`
+- [x] T042 [US3] Implement notebook-first execution helpers and resume-safe run state in `/home/admin2/chat_bot/src/ingestion/reindex_state.py` and `/home/admin2/chat_bot/src/ingestion/reindex_state_store.py`
+- [x] T043 [US3] Implement the bounded managed-API smoke path using the fixed `004` validation fixture or an explicitly bounded subset in `/home/admin2/chat_bot/src/evaluation/run_benchmark.py`
+- [x] T044 [US3] Persist effective contour, backend, and model metadata for notebook and managed runs in `/home/admin2/chat_bot/src/ingestion/legal_extraction_service.py` and `/home/admin2/chat_bot/src/graph/repositories.py`
+- [x] T045 [US3] Document Colab or Kaggle full-eval execution versus managed-API smoke validation in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/quickstart.md` and `/home/admin2/chat_bot/AGENTS.md`
 
 **Checkpoint**: The same extraction contract runs through notebook and managed contours with bounded paid-token use and explicit runtime metadata
 
@@ -130,12 +130,12 @@ semantic walkthrough, and a bounded managed-contour smoke validation path.
 
 **Purpose**: Finish operator guidance, walkthrough validation, and cross-file sync for the first `004` slice
 
-- [ ] T046 [P] Refresh `004` runtime-contour and notebook-first guidance in `/home/admin2/chat_bot/AGENTS.md`
-- [ ] T047 [P] Refresh notebook-versus-managed operational notes in `/home/admin2/chat_bot/operations_checklist.md` and `/home/admin2/chat_bot/jina_embeddings_playbook.md`
-- [ ] T048 [P] Add the first `004` validation fixture walkthrough notes to `/home/admin2/chat_bot/specs/004-llm-legal-extraction/quickstart.md`
+- [x] T046 [P] Refresh `004` runtime-contour and notebook-first guidance in `/home/admin2/chat_bot/AGENTS.md`
+- [x] T047 [P] Refresh notebook-versus-managed operational notes in `/home/admin2/chat_bot/operations_checklist.md` and `/home/admin2/chat_bot/jina_embeddings_playbook.md`
+- [x] T048 [P] Add the first `004` validation fixture walkthrough notes to `/home/admin2/chat_bot/specs/004-llm-legal-extraction/quickstart.md`
 - [ ] T049 Run the `004` structural-baseline walkthrough, notebook semantic walkthrough, and bounded managed-smoke walkthrough, then update `/home/admin2/chat_bot/specs/004-llm-legal-extraction/quickstart.md`
 - [ ] T050 Mark completed implementation tasks and capture follow-up items in `/home/admin2/chat_bot/specs/004-llm-legal-extraction/tasks.md`
-- [ ] T051 [P] Add regression coverage preserving the `003` embedding contract and local-only graph-write rule in `/home/admin2/chat_bot/tests/integration/test_legal_embedding_contract_regression.py`
+- [x] T051 [P] Add regression coverage preserving the `003` embedding contract and local-only graph-write rule in `/home/admin2/chat_bot/tests/integration/test_legal_embedding_contract_regression.py`
 
 ---
 

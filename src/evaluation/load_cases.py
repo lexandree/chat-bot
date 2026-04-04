@@ -19,3 +19,13 @@ def load_validation_question_set(path: str) -> dict[str, object]:
     if "questions" not in payload:
         raise ValueError("Validation question set fixture must include questions")
     return payload
+
+
+def load_legal_validation_set(path: str) -> dict[str, object]:
+    with Path(path).open("r", encoding="utf-8") as handle:
+        payload = json.load(handle)
+    if "validation_set_id" not in payload:
+        raise ValueError("Legal validation fixture must include validation_set_id")
+    if "cases" not in payload:
+        raise ValueError("Legal validation fixture must include cases")
+    return payload

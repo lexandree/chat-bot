@@ -60,8 +60,10 @@ def test_load_settings_defaults():
             assert settings.interactive_routing_mode == "prefer_local_with_api_failover"
             assert settings.graph_write_routing_mode == "local_only"
             assert settings.bulk_runtime_contour == "operator_managed"
+            assert settings.legal_runtime_contour == "operator_managed"
             assert settings.bulk_allowed_source_types == ("law", "official_guidance")
             assert settings.bulk_candidate_review_state == "pending"
+            assert settings.legal_managed_smoke_limit == 5
             assert settings.memory_retention_days == 30
 
 
@@ -97,6 +99,23 @@ def test_load_settings_rejects_invalid_bulk_runtime_contour():
             os.environ.pop("BULK_RUNTIME_CONTOUR", None)
         else:
             os.environ["BULK_RUNTIME_CONTOUR"] = previous
+
+
+def test_load_settings_rejects_invalid_legal_runtime_contour():
+    previous = os.environ.get("LEGAL_RUNTIME_CONTOUR")
+    os.environ["LEGAL_RUNTIME_CONTOUR"] = "unknown"
+    try:
+        try:
+            load_settings()
+        except ValueError as exc:
+            assert "legal runtime contour" in str(exc)
+        else:  # pragma: no cover - defensive
+            raise AssertionError("Expected invalid legal runtime contour to raise")
+    finally:
+        if previous is None:
+            os.environ.pop("LEGAL_RUNTIME_CONTOUR", None)
+        else:
+            os.environ["LEGAL_RUNTIME_CONTOUR"] = previous
 
 
 def test_load_dotenv_values_reads_repo_env_file():

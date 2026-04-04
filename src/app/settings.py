@@ -78,6 +78,15 @@ class AppSettings:
     bulk_operator_llm_backend: str = "operator_remote"
     bulk_managed_embedding_backend: str = "jina_api"
     bulk_operator_embedding_backend: str = "llama_server_local"
+    legal_runtime_contour: str = "operator_managed"
+    legal_extraction_policy_version: str = "legal_extraction_v1"
+    legal_managed_llm_backend: str = "paid_api"
+    legal_operator_llm_backend: str = "operator_remote"
+    legal_managed_embedding_backend: str = "jina_api"
+    legal_operator_embedding_backend: str = "llama_server_local"
+    legal_validation_fixture_path: str = "tests/fixtures/legal_extraction_validation_cases.json"
+    legal_managed_smoke_limit: int = 5
+    legal_default_temporal_mode: str = "current_default"
     memory_retention_days: int = 30
     log_level: str = "INFO"
 
@@ -156,6 +165,38 @@ class AppSettings:
             bulk_operator_embedding_backend=getenv(
                 "BULK_OPERATOR_EMBEDDING_BACKEND", "llama_server_local"
             ),
+            legal_runtime_contour=getenv(
+                "LEGAL_RUNTIME_CONTOUR",
+                getenv("BULK_RUNTIME_CONTOUR", "operator_managed"),
+            ),
+            legal_extraction_policy_version=getenv(
+                "LEGAL_EXTRACTION_POLICY_VERSION",
+                "legal_extraction_v1",
+            ),
+            legal_managed_llm_backend=getenv(
+                "LEGAL_MANAGED_LLM_BACKEND",
+                getenv("BULK_MANAGED_LLM_BACKEND", "paid_api"),
+            ),
+            legal_operator_llm_backend=getenv(
+                "LEGAL_OPERATOR_LLM_BACKEND",
+                getenv("BULK_OPERATOR_LLM_BACKEND", "operator_remote"),
+            ),
+            legal_managed_embedding_backend=getenv(
+                "LEGAL_MANAGED_EMBEDDING_BACKEND",
+                getenv("BULK_MANAGED_EMBEDDING_BACKEND", "jina_api"),
+            ),
+            legal_operator_embedding_backend=getenv(
+                "LEGAL_OPERATOR_EMBEDDING_BACKEND",
+                getenv("BULK_OPERATOR_EMBEDDING_BACKEND", "llama_server_local"),
+            ),
+            legal_validation_fixture_path=getenv(
+                "LEGAL_VALIDATION_FIXTURE_PATH",
+                "tests/fixtures/legal_extraction_validation_cases.json",
+            ),
+            legal_managed_smoke_limit=int(getenv("LEGAL_MANAGED_SMOKE_LIMIT", "5")),
+            legal_default_temporal_mode=getenv(
+                "LEGAL_DEFAULT_TEMPORAL_MODE", "current_default"
+            ),
             memory_retention_days=int(getenv("MEMORY_RETENTION_DAYS", "30")),
             log_level=getenv("LOG_LEVEL", "INFO"),
         ).validated()
@@ -181,6 +222,8 @@ class AppSettings:
             raise ValueError("Failure threshold must be positive")
         if self.bulk_runtime_contour not in SUPPORTED_RUNTIME_CONTOURS:
             raise ValueError(f"Unsupported bulk runtime contour: {self.bulk_runtime_contour}")
+        if self.legal_runtime_contour not in SUPPORTED_RUNTIME_CONTOURS:
+            raise ValueError(f"Unsupported legal runtime contour: {self.legal_runtime_contour}")
         if not self.bulk_allowed_source_types:
             raise ValueError("At least one bulk source type must be configured")
         invalid_source_types = set(self.bulk_allowed_source_types) - SUPPORTED_SOURCE_TYPES
@@ -190,6 +233,16 @@ class AppSettings:
             raise ValueError(
                 f"Unsupported bulk candidate review state: {self.bulk_candidate_review_state}"
             )
+        if self.legal_managed_smoke_limit <= 0:
+            raise ValueError("Legal managed smoke limit must be positive")
+        if self.legal_default_temporal_mode not in {"current_default", "as_of_date"}:
+            raise ValueError(
+                f"Unsupported legal default temporal mode: {self.legal_default_temporal_mode}"
+            )
+        if not self.legal_validation_fixture_path.strip():
+            raise ValueError("Legal validation fixture path must not be empty")
+        if not self.legal_extraction_policy_version.strip():
+            raise ValueError("Legal extraction policy version must not be empty")
         if not self.bulk_extraction_policy_version.strip():
             raise ValueError("Bulk extraction policy version must not be empty")
         if not self.bulk_validation_fixture_path.strip():

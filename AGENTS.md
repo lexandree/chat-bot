@@ -123,6 +123,24 @@ the source of truth. Model outputs are candidate interpretations that must stay
 grounded in cited input text and remain reviewable.
 When recording LLM-derived artifacts, prefer storing the effective backend,
 model identifier, and prompt or extraction-policy version alongside the output.
+For `004`, treat the structural legal graph baseline as the minimum comparison
+point before semantic extraction.
+For `004` proposition extraction:
+- keep proposition candidates in `pending` review state by default
+- reject structurally invalid outputs
+- flag weakly grounded outputs and keep them untrusted
+- isolate ambiguous or duplicate outputs and keep them auditable
+- create review tasks for persisted proposition candidates
+- allow only approved, non-flagged, non-isolated proposition candidates into
+  trusted answer support
+For `004` runtime contours:
+- operator-managed notebook execution is the canonical full-corpus path
+- managed paid APIs are bounded smoke or fixture paths in the first slice
+- keep `LEGAL_MANAGED_SMOKE_LIMIT` enforced for the managed contour
+- preserve one proposition output contract across contours even when model
+  outputs differ
+The current application-level semantic validation entrypoint is
+`run_legal_semantic_validation_cycle()` in `src/bot/main.py`.
 
 ## Coding Style & Naming Conventions
 Write documentation in clear, concise Markdown with sentence-case prose and descriptive headings. Keep filenames lowercase with underscores, following the existing pattern such as `external_research.md`.
@@ -182,3 +200,6 @@ Do not overwrite raw research when producing cleaned summaries. Preserve source 
 - 003-bulk-knowledge-enrichment: Added legal-first bulk source ingestion,
   reviewable candidate entities and claims, runtime-contour metadata capture,
   and baseline-vs-enriched validation fixtures
+- 004-llm-legal-extraction: Added structural legal baseline resolution,
+  proposition extraction scaffolding, contour-aware semantic validation, and
+  review-gated proposition candidates

@@ -5,6 +5,103 @@ from __future__ import annotations
 from bot.handlers.chat import handle_chat_message
 
 
+def run_structural_legal_validation(
+    validation_set: dict[str, object],
+    *,
+    resolver,
+    traversal,
+    run_id: str = "structural-baseline",
+) -> dict[str, object]:
+    cases = list(validation_set.get("cases", []))
+    results = []
+    for case in cases:
+        resolved = resolver(str(case["prompt_text"]), as_of=case.get("as_of_date") or None)
+        observed_refs = []
+        outcome = "unresolved"
+        if resolved is not None:
+            observed_refs.append(str(resolved["section_id"]))
+            related = traversal(str(resolved["section_id"]))
+            observed_refs.extend(str(node["section_id"]) for node in related)
+            expected = {str(ref) for ref in case.get("expected_support_refs", [])}
+            outcome = "matched" if expected.intersection(observed_refs) else "resolved"
+        results.append(
+            {
+                "validation_result_id": f"{run_id}:{case['case_id']}",
+                "run_id": run_id,
+                "case_id": case["case_id"],
+                "mode": "structural_baseline",
+                "observed_support_refs": observed_refs,
+                "outcome_label": outcome,
+                "review_notes": f"structural refs={len(observed_refs)}",
+            }
+        )
+    return {
+        "validation_set_id": validation_set["validation_set_id"],
+        "mode": "structural_baseline",
+        "result_count": len(results),
+        "results": results,
+    }
+
+
+def run_semantic_legal_validation(
+    validation_set: dict[str, object],
+    *,
+    resolver,
+    traversal,
+    proposition_candidates: list[dict[str, object]],
+    run_id: str = "semantic-enriched",
+) -> dict[str, object]:
+    cases = list(validation_set.get("cases", []))
+    results = []
+    for case in cases:
+        resolved = resolver(str(case["prompt_text"]), as_of=case.get("as_of_date") or None)
+        observed_refs = []
+        outcome = "unresolved"
+        if resolved is not None:
+            observed_refs.append(str(resolved["section_id"]))
+            related = traversal(str(resolved["section_id"]))
+            related_refs = [str(node["section_id"]) for node in related]
+            observed_refs.extend(related_refs)
+            structural_refs = {str(resolved["section_id"]), *related_refs}
+            semantic_refs = []
+            for candidate in proposition_candidates:
+                parent_refs = {str(ref) for ref in candidate.get("structural_parent_refs", [])}
+                if structural_refs.intersection(parent_refs):
+                    semantic_refs.extend(sorted(parent_refs))
+            observed_refs.extend(semantic_refs)
+            expected = {str(ref) for ref in case.get("expected_support_refs", [])}
+            outcome = "matched" if expected.intersection(observed_refs) else "resolved"
+        results.append(
+            {
+                "validation_result_id": f"{run_id}:{case['case_id']}",
+                "run_id": run_id,
+                "case_id": case["case_id"],
+                "mode": "semantic_enriched",
+                "observed_support_refs": sorted(dict.fromkeys(observed_refs)),
+                "outcome_label": outcome,
+                "review_notes": f"semantic candidates={len(proposition_candidates)}",
+            }
+        )
+    return {
+        "validation_set_id": validation_set["validation_set_id"],
+        "mode": "semantic_enriched",
+        "result_count": len(results),
+        "results": results,
+    }
+
+
+def build_managed_smoke_validation_set(
+    validation_set: dict[str, object],
+    *,
+    smoke_limit: int,
+) -> dict[str, object]:
+    cases = list(validation_set.get("cases", []))
+    return {
+        **validation_set,
+        "cases": cases[:smoke_limit],
+    }
+
+
 def run_benchmark(cases: list[dict[str, object]], services: dict[str, object]) -> list[dict[str, object]]:
     results = []
     for case in cases:

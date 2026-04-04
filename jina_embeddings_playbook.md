@@ -83,6 +83,16 @@ For `003` bulk knowledge enrichment:
 - Colab-style and Kaggle-style LLM runtimes do not change the embedding
   contract; only the effective run metadata changes
 
+For `004` legal proposition extraction:
+
+- keep the same graph-write embedding contract from `003`
+- operator-managed notebook and managed paid contours must preserve the same
+  `Document: ` embedding semantics for legal fragments
+- contour changes are metadata changes, not embedding-profile changes
+- managed smoke runs must stay bounded; do not spend paid tokens on full-corpus
+  legal extraction until the notebook contour and proposition contract are
+  already stable
+
 Practical rule:
 
 - Do not plan a production embedding pipeline around CPU inference for Jina GGUF.

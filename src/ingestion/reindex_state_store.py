@@ -10,6 +10,9 @@ from ingestion.reindex_state import (
     EnrichmentExecutionState,
     EnrichmentRunItemState,
     EnrichmentRunRecord,
+    LegalExtractionExecutionState,
+    LegalExtractionItemState,
+    LegalExtractionRunState,
     ReindexExecutionState,
     ReindexItemState,
     ReindexJob,
@@ -51,3 +54,20 @@ class FileReindexStateStore:
         run = EnrichmentRunRecord(**payload["run"])
         items = [EnrichmentRunItemState(**item) for item in payload.get("items", [])]
         return EnrichmentExecutionState(run=run, items=items)
+
+    def save_legal_extraction_run(self, state: LegalExtractionExecutionState) -> None:
+        payload = {
+            "run": asdict(state.run),
+            "items": [asdict(item) for item in state.items],
+        }
+        self.path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+    def load_legal_extraction_run(self) -> LegalExtractionExecutionState | None:
+        if not self.path.exists():
+            return None
+        payload = json.loads(self.path.read_text(encoding="utf-8"))
+        if "run" not in payload:
+            return None
+        run = LegalExtractionRunState(**payload["run"])
+        items = [LegalExtractionItemState(**item) for item in payload.get("items", [])]
+        return LegalExtractionExecutionState(run=run, items=items)

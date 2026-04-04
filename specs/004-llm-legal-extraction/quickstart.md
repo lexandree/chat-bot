@@ -66,19 +66,60 @@ Provide the shortest path to validate the first `004` slice:
 
 1. Run the LLM-backed proposition extraction workflow over the selected legal
    corpus on the operator-managed notebook contour.
+   In code, the current application-level entrypoint is
+   `run_legal_semantic_validation_cycle()` in `src/bot/main.py`.
 2. Persist proposition candidates in `pending` review state.
 3. Keep the minimum structured output contract:
    - proposition text
    - proposition type
    - supporting source citations
    - structural parent references
-4. Run the same validation set in semantic-enriched mode.
-5. If a managed paid contour is available, run only a bounded smoke or fixture
+4. Review semantic disposition boundaries before trusting any output:
+   - invalid outputs are rejected and remain outside trusted support
+   - weakly grounded outputs are flagged and remain untrusted
+   - ambiguous or duplicate outputs are isolated and remain auditable
+5. Confirm each persisted proposition candidate has:
+   - one or more `PropositionSupport` records
+   - a linked fragment anchor
+   - a linked structural legal parent
+   - a pending review task
+6. Run the same validation set in semantic-enriched mode.
+7. If a managed paid contour is available, run only a bounded smoke or fixture
    pass until there is a reason to spend full-corpus token budget.
-6. Apply the first-slice semantic disposition policy:
+8. Apply the first-slice semantic disposition policy:
    - structurally invalid outputs -> reject
    - weakly grounded outputs -> flag
    - ambiguous or duplicate outputs -> isolate
+
+## Operator walkthrough
+
+1. Load or refresh the legal preview corpus.
+2. Run the structural baseline validation cycle.
+3. Run `run_legal_semantic_validation_cycle()` with the operator-managed
+   contour and a notebook-side extractor callable.
+4. Inspect:
+   - run metadata
+   - proposition candidates
+   - proposition supports
+   - review tasks
+   - semantic validation results
+5. Only after reviewer approval may semantic candidates flow into trusted answer
+   support.
+
+## Managed smoke walkthrough
+
+1. Keep the managed contour bounded to the fixed `004` validation fixture or a
+   deliberately smaller subset.
+2. Use the same proposition output contract and provenance shape as the
+   operator-managed contour.
+3. Respect `LEGAL_MANAGED_SMOKE_LIMIT` when planning paid validation runs.
+4. Record contour-specific metadata:
+   - runtime contour
+   - effective LLM backend
+   - effective embedding backend
+   - LLM model id
+   - embedding model id
+   - prompt or policy version
 
 ## Comparison rules
 
