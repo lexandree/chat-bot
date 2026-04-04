@@ -25,6 +25,8 @@ artifact outputs]
 **Storage**: [if applicable, e.g., PostgreSQL, files, Neo4j or N/A]  
 **Validation**: [e.g., document consistency review, pytest, manual walkthrough]  
 **Target Environment**: [e.g., repository root, Linux server, N/A]  
+**Project Type**: [e.g., document-first research, service, CLI, mixed or NEEDS CLARIFICATION]  
+**Performance Goals**: [domain-specific, or N/A when not performance-sensitive]  
 **Constraints**: [domain-specific or repository-specific limits]  
 **Scale/Scope**: [documents affected, features touched, or user/process scope]
 

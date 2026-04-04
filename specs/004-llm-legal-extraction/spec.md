@@ -3,40 +3,69 @@
 **Feature Branch**: `004-llm-legal-extraction`  
 **Created**: 2026-04-03  
 **Status**: Draft  
-**Input**: User description: "Replace the current scaffold extraction with real LLM-backed legal extraction on top of the completed 003 pipeline, keeping operator-managed Colab/Kaggle runtime as the primary early path and preserving source-grounded reviewable outputs"
+**Input**: User description: "Build stage 004 around a structural legal graph baseline plus LLM-backed proposition extraction, with operator-managed notebook runtimes as the primary early path and reviewable source-grounded outputs"
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Extract grounded legal candidates with a real LLM (Priority: P1)
+### User Story 1 - Build a structural legal baseline that can resolve and traverse explicit legal references (Priority: P1)
+
+A user or operator can resolve explicit legal references and navigate the
+minimum legal graph structure before any advanced semantic enrichment is added.
+
+**Why this priority**: A legal system without explicit citation resolution,
+typed legal links, and structural hierarchy is not a valid baseline. `004`
+must first establish a legal graph baseline that is stronger than the `003`
+scaffold.
+
+**Independent Test**: Can be fully tested by loading a bounded legal corpus and
+verifying that exact references such as `§ 6 StAG` resolve to the correct node,
+that explicit legal citations become typed graph edges, and that shallow graph
+traversal returns the expected directly connected legal context.
+
+**Acceptance Scenarios**:
+
+1. **Given** a loaded legal corpus, **When** a user asks for an exact legal
+   reference such as `§ 6 StAG`, **Then** the system resolves the matching
+   legal unit without requiring semantic inference.
+2. **Given** a legal section cites or amends another section, **When** the
+   structural graph is built, **Then** the system stores that explicit relation
+   as a typed legal edge rather than collapsing it into generic similarity.
+3. **Given** a resolved legal node, **When** a shallow graph traversal is run,
+   **Then** the system returns a bounded set of directly connected legal nodes
+   under a typed traversal policy.
+
+---
+
+### User Story 2 - Extract grounded legal propositions with a real LLM on top of the structural baseline (Priority: P2)
 
 An operator runs the legal enrichment workflow on a bounded corpus and receives
-reviewable legal entities and claims produced by a real LLM rather than a
-deterministic placeholder extractor.
+reviewable legal proposition candidates produced by a real LLM on top of the
+structural legal graph baseline.
 
-**Why this priority**: This is the main value of `004`. Without a real LLM
-extractor, the system cannot test whether the enrichment concept works beyond
-pipeline wiring.
+**Why this priority**: This is the core semantic extension of `004`, but it is
+only meaningful after explicit legal structure, citation resolution, and
+baseline traversal already exist.
 
 **Independent Test**: Can be fully tested by running the selected legal corpus
- through the new extractor and verifying that grounded candidate entities and
- claims are created with supporting source fragments, prompt metadata, and no
- automatic trust promotion.
+through the new extractor and verifying that grounded proposition candidates
+are created with supporting source fragments, prompt metadata, and no automatic
+trust promotion.
 
 **Acceptance Scenarios**:
 
 1. **Given** a prepared legal corpus, **When** the operator runs the LLM-backed
-   extraction workflow, **Then** the system produces reviewable candidate
-   entities and claims grounded in cited source fragments.
+   extraction workflow, **Then** the system produces reviewable proposition
+   candidates grounded in cited source fragments and structural legal context.
 2. **Given** the LLM returns an output that is structurally invalid or weakly
    grounded, **When** the system processes that response, **Then** the output is
    rejected, isolated, or flagged instead of silently entering trusted support.
 3. **Given** the extraction run completes, **When** a reviewer inspects a
-   candidate, **Then** they can see the cited source text and the run metadata
-   that produced it.
+   candidate, **Then** they can see the cited source text, the structural legal
+   parents, and the run metadata that produced it.
 
 ---
 
-### User Story 2 - Run the same extractor across operator-managed and managed contours (Priority: P2)
+### User Story 3 - Run the same extraction contract across operator-managed and managed contours (Priority: P3)
 
 An operator can run the same legal extraction contract through either an
 operator-managed remote GPU contour or a managed paid contour while preserving
@@ -62,37 +91,16 @@ provenance model, and contour-specific metadata.
    **When** the LLM runtime is interrupted, **Then** the workflow can resume or
    restart without losing auditability of completed work.
 
----
-
-### User Story 3 - Capture legal references and cross-links that matter for answers (Priority: P3)
-
-A reviewer or evaluator can inspect whether the extractor preserved meaningful
-legal cross-references instead of flattening the corpus into isolated claims.
-
-**Why this priority**: The main reason to run extraction on full laws rather
-than tiny fragments is to preserve legal structure, internal references, and
-supporting context that affects answer quality.
-
-**Independent Test**: Can be tested by selecting questions that depend on
-cross-references inside the legal corpus and verifying that the resulting
-candidates still point back to the relevant source sections.
-
-**Acceptance Scenarios**:
-
-1. **Given** a legal section refers to another section or requirement,
-   **When** the extractor processes that section, **Then** the resulting
-   candidates preserve the supporting source references needed for reviewer
-   inspection.
-2. **Given** the same topic appears across multiple legal sections, **When**
-   the run completes, **Then** the system does not lose the distinction between
-   separate grounded claims and their originating sections.
-
 ### Edge Cases
 
+- What happens when an exact legal reference resolves to multiple versions or
+  validity windows of the same norm?
+- What happens when explicit legal structure and semantic extraction disagree
+  about what another section means?
 - What happens when the LLM emits plausible claims without sufficiently precise
   source grounding?
-- What happens when one legal section yields multiple overlapping candidate
-  claims?
+- What happens when one legal section yields multiple overlapping proposition
+  candidates?
 - What happens when operator-managed and managed contours produce materially
   different candidates for the same source section?
 - What happens when the notebook runtime is interrupted in the middle of a
@@ -104,38 +112,81 @@ candidates still point back to the relevant source sections.
 
 ### Functional Requirements
 
-- **FR-001**: The system MUST support real LLM-backed extraction for the legal
-  enrichment workflow introduced in `003`.
-- **FR-002**: The LLM-backed extractor MUST produce reviewable candidate
-  entities and claims that remain grounded in specific source fragments.
-- **FR-003**: The system MUST reject, isolate, or flag extraction outputs that
+- **FR-001**: The system MUST build a structural legal graph baseline with
+  explicit legal hierarchy and exact reference resolution before relying on
+  LLM-derived semantics.
+- **FR-002**: The structural baseline MUST parse and store explicit legal
+  cross-references as typed legal edges rather than generic similarity links.
+- **FR-002a**: The mandatory typed legal relations for the first structural
+  baseline are `CITES`, `DEFINES`, `EXCEPTION_TO`, `AMENDS`, and
+  `SUPERSEDED_BY`.
+- **FR-003**: The system MUST support a bounded online traversal policy with
+  explicit depth, edge-type, and fanout limits for structural legal expansion.
+- **FR-004**: The system MUST support real LLM-backed proposition extraction on
+  top of the structural legal graph baseline.
+- **FR-005**: The LLM-backed extractor MUST produce reviewable proposition
+  candidates that remain grounded in specific source fragments and structural
+  legal parents.
+- **FR-005a**: The minimum structured output contract for the first `004` slice
+  is proposition text, proposition type, supporting source citations, and
+  structural parent references.
+- **FR-006**: The system MUST reject, isolate, or flag extraction outputs that
   are structurally invalid or inadequately grounded.
-- **FR-004**: The system MUST record the effective runtime contour, LLM
+- **FR-007**: The system MUST record the effective runtime contour, LLM
   backend, embedding backend, model identifier, and extraction-policy or prompt
   version for each extraction run.
-- **FR-005**: The system MUST support the same extraction contract across an
+- **FR-008**: The system MUST support the same extraction contract across an
   operator-managed contour and a managed contour.
-- **FR-006**: The operator-managed contour MUST support remote notebook-style
+- **FR-009**: The operator-managed contour MUST support remote notebook-style
   execution without changing the source-grounding or review contract.
-- **FR-007**: The extraction workflow MUST remain resumable or restart-safe for
+- **FR-010**: The extraction workflow MUST remain resumable or restart-safe for
   interrupted runs.
-- **FR-008**: The system MUST preserve enough source linkage to inspect legal
-  cross-references and section-to-section support during review.
-- **FR-009**: The system MUST keep all new LLM-derived candidates out of trusted
-  answer support until explicit review-state promotion.
-- **FR-010**: The system MUST preserve the `003` embedding contract and local
+- **FR-011**: The system MUST keep all new LLM-derived candidates out of
+  trusted answer support until explicit review-state promotion.
+- **FR-012**: The system MUST preserve the `003` embedding contract and local
   graph-write embedding rule while introducing the new LLM extractor.
+- **FR-013**: The legal graph baseline and extracted candidates MUST support
+  temporal validity fields sufficient to prevent obviously stale norms from
+  being treated as current by default.
+- **FR-013a**: The first `004` slice MUST resolve to the current version of a
+  legal norm by default, and MUST support `as-of` resolution when a relevant
+  date is provided by the user or evaluation case.
+- **FR-014**: The first `004` slice MUST include a legal evaluation harness
+  that measures retrieval and proposition-quality behavior against a fixed
+  validation set.
+- **FR-014a**: The first `004` validation set MUST cover at least direct
+  section cites, amendment or version links, and exception or condition
+  references.
+- **FR-015**: The first `004` slice MUST NOT depend on learning-to-rank,
+  cross-encoder reranking, hypothetical question nodes, or heavy online GDS
+  traversal in order to be considered complete.
 
 ### Key Entities *(include if feature involves data)*
 
+- **Structural Legal Node**: A version-aware legal unit such as law, article,
+  paragraph, fragment, or proposition parent, with explicit place in the legal
+  hierarchy.
+- **Typed Legal Edge**: An explicit relation such as `CITES`, `AMENDS`,
+  `DEFINES`, `EXCEPTION_TO`, `REQUIRES`, or `APPLIES_IF`.
 - **LLM Extraction Run**: A tracked execution of the legal extractor over a
   bounded source corpus with contour, model, prompt, and progress metadata.
 - **Extraction Prompt Contract**: The versioned instruction set and structured
   output format that defines what the extractor may emit.
-- **Grounded Candidate Claim**: A reviewable claim produced by the LLM and tied
-  to one or more supporting source fragments.
-- **Cross-reference Support Record**: The source-linked evidence that shows how
-  a legal claim depends on one or more related sections.
+- **Grounded Proposition Candidate**: A reviewable proposition produced by the
+  LLM and tied to one or more supporting source fragments and structural legal
+  parents.
+- **Traversal Policy**: The bounded online graph expansion policy that defines
+  which edge types, depths, and fanout limits are allowed during retrieval.
+
+## Clarifications
+
+### Session 2026-04-04
+
+- Q: Which typed legal relations are mandatory in the first structural baseline? → A: `CITES + DEFINES + EXCEPTION_TO + AMENDS/SUPERSEDED_BY`
+- Q: What exact online traversal policy should be treated as canonical for exact-reference lookup, structural expansion, and explanation paths? → A: Resolve all explicit references; default depth `1`; allow depth `2` only for `DEFINES`, `APPLIES_IF`, and `REQUIRES`; keep `EXCEPTION_TO` and `EXCLUDES_IF` high-priority but non-recursive beyond depth `1`; use `AMENDS` and `SUPERSEDED_BY` mainly for temporal/status logic; do not use `SEMANTICALLY_RELATED` for deep online traversal in the first `004` slice.
+- Q: Which cross-reference patterns should be treated as mandatory in the first `004` validation set? → A: `direct section cites + amendment/version links + exception/condition references`
+- Q: What is the smallest structured output contract that preserves enough legal structure for useful review without overcomplicating the first `004` slice? → A: `text + type + citations + structural parent refs`
+- Q: What should the default temporal behavior be for legal norm resolution in the first `004` slice? → A: `current version unless an as-of date is provided`
 
 ## Assumptions & Open Questions *(mandatory)*
 
@@ -152,14 +203,11 @@ candidates still point back to the relevant source sections.
   corpus rather than expanding the source families immediately.
 - **A-005**: The system does not need identical outputs across LLM contours;
   it needs grounded, reviewable, policy-compliant outputs.
+- **A-006**: The baseline for `004` is not the raw `003` scaffold alone but a
+  stronger structural legal graph baseline with exact reference resolution and
+  typed legal edges.
 
 ### Open Questions
-
-- **Q-001**: What is the smallest structured output contract that preserves
-  enough legal structure for useful review without overcomplicating the first
-  `004` slice?
-- **Q-002**: Which cross-reference patterns should be treated as mandatory in
-  the first `004` validation set?
 
 ## Evidence & References *(mandatory for research-backed or time-sensitive work)*
 
@@ -168,6 +216,14 @@ candidates still point back to the relevant source sections.
   contours, and legal-first corpus assumptions that `004` extends
   **Date/Freshness**: 2026-04-03
   **Notes**: `004` is an extension of the completed `003` operational slice.
+
+- **Source**: `/home/admin2/chat_bot/external_research2_meta.md`
+  **Relevance**: Captures the consensus critique of the proposed legal
+  extraction architecture and identifies what belongs in the first `004` slice
+  versus later optimization
+  **Date/Freshness**: 2026-04-04
+  **Notes**: Used to sharpen the `004` scope into structural baseline plus LLM
+  semantic enrichment.
 
 - **Source**: `/home/admin2/chat_bot/jina_embeddings_playbook.md`
   **Relevance**: Defines the validated embedding contract and home-GPU runtime
@@ -185,13 +241,16 @@ candidates still point back to the relevant source sections.
 
 ### Measurable Outcomes
 
-- **SC-001**: A bounded legal corpus can be processed through a real LLM-backed
-  extractor without breaking the `003` review and provenance model.
-- **SC-002**: Every candidate emitted by the first `004` slice includes enough
-  source linkage for a reviewer to inspect its grounding.
-- **SC-003**: The same extraction contract can be executed through the
+- **SC-001**: A bounded legal corpus can be loaded into a structural legal
+  baseline that resolves exact references and stores typed explicit legal links.
+- **SC-002**: A bounded legal corpus can be processed through a real LLM-backed
+  proposition extractor without breaking the `003` review and provenance model.
+- **SC-003**: Every proposition candidate emitted by the first `004` slice
+  includes enough source linkage and structural parent context for a reviewer
+  to inspect its grounding.
+- **SC-004**: The same extraction contract can be executed through the
   operator-managed contour and the managed contour with run metadata that makes
   the differences explicit.
-- **SC-004**: The first `004` validation slice demonstrates whether the real
-  extractor improves the usefulness of enriched legal support over the
-  non-LLM `003` baseline.
+- **SC-005**: The first `004` validation slice demonstrates whether LLM-backed
+  proposition extraction improves usefulness over the structural legal baseline
+  rather than over the raw `003` scaffold alone.

@@ -174,6 +174,7 @@ Do not overwrite raw research when producing cleaned summaries. Preserve source 
 - `jina-embeddings-v5-text-small-retrieval-GGUF` as the first production embedding target, with `1024`-dimensional normalized vectors, optional `llama-cpp-python` runtime, and hash fallback for local tests (001-graph-chatbot-mvp)
 - Neo4j for graph content, embeddings, and `EmbeddingProfile`; (002-embedding-runtime-integration)
 - Neo4j for graph content and reviewable knowledge candidates; local (003-bulk-knowledge-enrichment)
+- Neo4j for structural legal nodes, typed legal edges, proposition (004-llm-legal-extraction)
 
 ## Recent Changes
 - 001-graph-chatbot-mvp: Added Python 3.11+
