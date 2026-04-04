@@ -13,6 +13,8 @@ import sys
 import time
 from typing import Any
 
+from app.notebook_progress import NotebookProgressNotifier
+from app.progress_notifier import CompositeProgressNotifier
 from app.service_preflight import print_service_preflight, run_service_preflight
 from app.settings import load_settings
 from app.telegram_progress import TelegramProgressNotifier
@@ -303,6 +305,27 @@ def _build_telegram_notifier(settings) -> TelegramProgressNotifier:
         chat_id=settings.telegram_progress_chat_id,
         update_interval_seconds=settings.telegram_progress_update_seconds,
     )
+
+
+def build_progress_notifier(
+    settings,
+    *,
+    notebook: bool = False,
+    notebook_title: str = "Legal Preview Load",
+    notebook_update_interval_seconds: int = 5,
+):
+    notifiers = [
+        _build_telegram_notifier(settings),
+    ]
+    if notebook:
+        notifiers.append(
+            NotebookProgressNotifier(
+                enabled=True,
+                title=notebook_title,
+                update_interval_seconds=notebook_update_interval_seconds,
+            )
+        )
+    return CompositeProgressNotifier(*notifiers)
 
 
 def _telegram_status_text(prefix: str, line: str) -> str:
@@ -891,7 +914,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("neo4j driver is not installed. Install project dependencies first.")
 
     settings = load_settings()
-    notifier = _build_telegram_notifier(settings)
+    notifier = build_progress_notifier(settings)
     preflight = run_service_preflight(
         settings,
         require_neo4j=True,
